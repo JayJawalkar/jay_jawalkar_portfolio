@@ -29,9 +29,6 @@ class _SafariScreenState extends State<SafariScreen>
   final FocusNode _urlFocusNode = FocusNode();
 
   bool _isLoading = false;
-  bool _canGoBack = false;
-  bool _canGoForward = false;
-  final bool _isSecure = true;
   bool _showTabs = false;
   double _loadingProgress = 0.0;
 
@@ -94,7 +91,7 @@ class _SafariScreenState extends State<SafariScreen>
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: '',
+      title: 'Safari',
       onBack: widget.onBack,
       child: _buildSafariContent(),
     );
@@ -106,8 +103,6 @@ class _SafariScreenState extends State<SafariScreen>
       child: Column(
         children: [
           // Top Bar with URL and controls
-          _buildTopBar(),
-
           // Loading Progress Bar
           if (_isLoading) _buildProgressBar(),
 
@@ -117,113 +112,6 @@ class _SafariScreenState extends State<SafariScreen>
           // Bottom Navigation Bar
           _buildBottomBar(),
         ],
-      ),
-    );
-  }
-
-  Widget _buildTopBar() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 1,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Row(
-          children: [
-            // Back Button
-            IconButton(
-              icon: Icon(
-                Icons.arrow_back_ios,
-                color: _canGoBack ? Colors.blue : Colors.grey,
-                size: 20,
-              ),
-              onPressed: _canGoBack ? _goBack : null,
-            ),
-
-            // Forward Button
-            IconButton(
-              icon: Icon(
-                Icons.arrow_forward_ios,
-                color: _canGoForward ? Colors.blue : Colors.grey,
-                size: 20,
-              ),
-              onPressed: _canGoForward ? _goForward : null,
-            ),
-
-            // URL Bar
-            Expanded(
-              child: GestureDetector(
-                onTap: () {
-                  _urlFocusNode.requestFocus();
-                },
-                child: Container(
-                  height: 36,
-                  margin: const EdgeInsets.symmetric(horizontal: 8),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[100],
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        _isSecure ? Icons.lock : Icons.info_outline,
-                        color: _isSecure ? Colors.grey : Colors.orange,
-                        size: 16,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: TextField(
-                          controller: _urlController,
-                          focusNode: _urlFocusNode,
-                          decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            hintText: 'Search or enter website name',
-                            isDense: true,
-                          ),
-                          style: const TextStyle(fontSize: 16),
-                          onSubmitted: _navigateToUrl,
-                        ),
-                      ),
-                      if (_isLoading)
-                        GestureDetector(
-                          onTap: _stopLoading,
-                          child: const Icon(
-                            Icons.close,
-                            size: 16,
-                            color: Colors.grey,
-                          ),
-                        )
-                      else
-                        GestureDetector(
-                          onTap: _refresh,
-                          child: const Icon(
-                            Icons.refresh,
-                            size: 16,
-                            color: Colors.grey,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-
-            // Share Button
-            IconButton(
-              icon: const Icon(Icons.share, color: Colors.blue, size: 20),
-              onPressed: _showShareSheet,
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -274,7 +162,7 @@ class _SafariScreenState extends State<SafariScreen>
         const Text(
           'Google',
           style: TextStyle(
-            fontSize: 48,
+            fontSize: 12,
             fontWeight: FontWeight.w300,
             color: Colors.grey,
           ),
@@ -283,7 +171,7 @@ class _SafariScreenState extends State<SafariScreen>
 
         // Search Bar
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey[300]!),
             borderRadius: BorderRadius.circular(24),
@@ -295,7 +183,7 @@ class _SafariScreenState extends State<SafariScreen>
               Expanded(
                 child: Text(
                   'Search Google or type a URL',
-                  style: TextStyle(color: Colors.grey, fontSize: 16),
+                  style: TextStyle(color: Colors.grey, fontSize: 10),
                 ),
               ),
               Icon(Icons.mic, color: Colors.blue),
@@ -339,13 +227,13 @@ class _SafariScreenState extends State<SafariScreen>
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('🍎', style: TextStyle(fontSize: 48)),
-                SizedBox(height: 16),
+                Text('🍎', style: TextStyle(fontSize: 16)),
+                SizedBox(height: 8),
                 Text(
                   'Think Different',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 24,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -354,11 +242,11 @@ class _SafariScreenState extends State<SafariScreen>
           ),
         ),
 
-        const SizedBox(height: 30),
+        const SizedBox(height: 10),
 
         const Text(
           'Latest Products',
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         ),
 
         const SizedBox(height: 20),
@@ -394,8 +282,8 @@ class _SafariScreenState extends State<SafariScreen>
           ),
           child: const Row(
             children: [
-              Text('⚡', style: TextStyle(fontSize: 32)),
-              SizedBox(width: 16),
+              Text('⚡', style: TextStyle(fontSize: 12)),
+              SizedBox(width: 10),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -403,13 +291,13 @@ class _SafariScreenState extends State<SafariScreen>
                     'GitHub',
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 24,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   Text(
                     'Where the world builds software',
-                    style: TextStyle(color: Colors.grey, fontSize: 14),
+                    style: TextStyle(color: Colors.grey, fontSize: 10),
                   ),
                 ],
               ),
@@ -421,7 +309,7 @@ class _SafariScreenState extends State<SafariScreen>
 
         const Text(
           'Trending Repositories',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         ),
 
         const SizedBox(height: 16),
@@ -445,12 +333,12 @@ class _SafariScreenState extends State<SafariScreen>
         const SizedBox(height: 20),
         Text(
           'Welcome to $_pageTitle',
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
         Text(
           'This is a simulated web page for $_currentUrl',
-          style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+          style: TextStyle(fontSize: 12, color: Colors.grey[600]),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 30),
@@ -458,7 +346,7 @@ class _SafariScreenState extends State<SafariScreen>
         // Frequently Visited
         const Text(
           'Frequently Visited',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
 
@@ -493,7 +381,7 @@ class _SafariScreenState extends State<SafariScreen>
             child: Icon(icon, color: color, size: 24),
           ),
           const SizedBox(height: 8),
-          Text(title, style: const TextStyle(fontSize: 12)),
+          Text(title, style: const TextStyle(fontSize: 10)),
         ],
       ),
     );
@@ -501,7 +389,7 @@ class _SafariScreenState extends State<SafariScreen>
 
   Widget _buildProductCard(String name, String price, String emoji) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.grey[50],
         borderRadius: BorderRadius.circular(12),
@@ -510,15 +398,15 @@ class _SafariScreenState extends State<SafariScreen>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 32)),
-          const SizedBox(height: 8),
+          Text(emoji, style: const TextStyle(fontSize: 10)),
+          const SizedBox(height: 2),
           Text(
             name,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 10),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 4),
-          Text(price, style: TextStyle(color: Colors.grey[600], fontSize: 12)),
+          const SizedBox(height: 2),
+          Text(price, style: TextStyle(color: Colors.grey[600], fontSize: 8)),
         ],
       ),
     );
@@ -549,7 +437,7 @@ class _SafariScreenState extends State<SafariScreen>
                 ),
                 const Text(
                   'Open source repository',
-                  style: TextStyle(color: Colors.grey, fontSize: 12),
+                  style: TextStyle(color: Colors.grey, fontSize: 10),
                 ),
               ],
             ),
@@ -571,12 +459,12 @@ class _SafariScreenState extends State<SafariScreen>
         ),
         child: Row(
           children: [
-            Text(page.favicon, style: const TextStyle(fontSize: 16)),
+            Text(page.favicon, style: const TextStyle(fontSize: 12)),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
                 page.title,
-                style: const TextStyle(fontSize: 14),
+                style: const TextStyle(fontSize: 12),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
@@ -599,7 +487,7 @@ class _SafariScreenState extends State<SafariScreen>
                 Text(
                   '$_tabCount Tabs',
                   style: const TextStyle(
-                    fontSize: 24,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -682,7 +570,7 @@ class _SafariScreenState extends State<SafariScreen>
                 child: Text(
                   title,
                   style: const TextStyle(
-                    fontSize: 24,
+                    fontSize: 12,
                     color: Colors.grey,
                     fontWeight: FontWeight.w300,
                   ),
@@ -751,13 +639,13 @@ class _SafariScreenState extends State<SafariScreen>
         HapticFeedback.lightImpact();
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 6),
         child: Stack(
           children: [
             Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, color: Colors.blue, size: 24),
+                Icon(icon, color: Colors.blue, size: 15),
                 const SizedBox(height: 4),
                 Text(
                   label,
@@ -818,7 +706,6 @@ class _SafariScreenState extends State<SafariScreen>
         _urlController.text = _currentUrl;
         _isLoading = false;
         _loadingProgress = 1.0;
-        _canGoBack = true;
         _showTabs = false;
         _urlFocusNode.unfocus();
       });
@@ -831,44 +718,6 @@ class _SafariScreenState extends State<SafariScreen>
     if (url.contains('github.com')) return 'GitHub';
     if (url.contains('youtube.com')) return 'YouTube';
     return 'Web Page';
-  }
-
-  void _goBack() {
-    setState(() {
-      _canGoBack = false;
-      _canGoForward = true;
-    });
-    HapticFeedback.lightImpact();
-  }
-
-  void _goForward() {
-    setState(() {
-      _canGoBack = true;
-      _canGoForward = false;
-    });
-    HapticFeedback.lightImpact();
-  }
-
-  void _refresh() {
-    setState(() {
-      _isLoading = true;
-      _loadingProgress = 0.0;
-    });
-
-    Future.delayed(const Duration(milliseconds: 500), () {
-      setState(() {
-        _isLoading = false;
-        _loadingProgress = 1.0;
-      });
-    });
-    HapticFeedback.lightImpact();
-  }
-
-  void _stopLoading() {
-    setState(() {
-      _isLoading = false;
-    });
-    HapticFeedback.lightImpact();
   }
 
   void _addNewTab() {
@@ -885,87 +734,6 @@ class _SafariScreenState extends State<SafariScreen>
       });
       _showStatusMessage('Tab closed');
     }
-  }
-
-  void _showShareSheet() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder:
-          (context) => Container(
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  margin: const EdgeInsets.symmetric(vertical: 8),
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[300],
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          _buildShareOption('Copy Link', Icons.copy),
-                          _buildShareOption('Message', Icons.message),
-                          _buildShareOption('Mail', Icons.mail),
-                          _buildShareOption('More', Icons.more_horiz),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      ElevatedButton(
-                        onPressed: () => Navigator.pop(context),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.grey[100],
-                          foregroundColor: Colors.black,
-                          minimumSize: const Size(double.infinity, 50),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: const Text('Cancel'),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-    );
-  }
-
-  Widget _buildShareOption(String title, IconData icon) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.pop(context);
-        _showStatusMessage('$title selected');
-      },
-      child: Column(
-        children: [
-          Container(
-            width: 60,
-            height: 60,
-            decoration: BoxDecoration(
-              color: Colors.grey[100],
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: Colors.blue),
-          ),
-          const SizedBox(height: 8),
-          Text(title, style: const TextStyle(fontSize: 12)),
-        ],
-      ),
-    );
   }
 
   void _showBookmarks() {
@@ -1002,7 +770,7 @@ class _SafariScreenState extends State<SafariScreen>
                         child: Text(
                           'Bookmarks',
                           style: TextStyle(
-                            fontSize: 20,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -1016,7 +784,7 @@ class _SafariScreenState extends State<SafariScreen>
                             return ListTile(
                               leading: Text(
                                 bookmark.favicon,
-                                style: const TextStyle(fontSize: 20),
+                                style: const TextStyle(fontSize: 12),
                               ),
                               title: Text(bookmark.title),
                               subtitle: Text(bookmark.url),
@@ -1069,7 +837,7 @@ class _SafariScreenState extends State<SafariScreen>
                         child: Text(
                           'History',
                           style: TextStyle(
-                            fontSize: 20,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -1083,7 +851,7 @@ class _SafariScreenState extends State<SafariScreen>
                             return ListTile(
                               leading: Text(
                                 historyItem.favicon,
-                                style: const TextStyle(fontSize: 20),
+                                style: const TextStyle(fontSize: 12),
                               ),
                               title: Text(historyItem.title),
                               subtitle: Text(historyItem.url),

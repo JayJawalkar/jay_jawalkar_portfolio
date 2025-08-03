@@ -127,7 +127,8 @@ class _FacetimeScreenState extends State<FacetimeScreen>
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: '',
+      title: 'Facetime',
+      titleColor: Colors.white,
       onBack: widget.onBack,
       child: _buildFacetimeContent(),
     );
@@ -157,14 +158,11 @@ class _FacetimeScreenState extends State<FacetimeScreen>
           opacity: _fadeAnimation,
           child: Column(
             children: [
-              _buildHeader(),
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
                       _buildJayContactCard(),
-                      const SizedBox(height: 30),
-                      _buildQuickActions(),
                       const SizedBox(height: 30),
 
                       _buildRecentCalls(),
@@ -179,51 +177,10 @@ class _FacetimeScreenState extends State<FacetimeScreen>
     );
   }
 
-  Widget _buildHeader() {
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: Row(
-        children: [
-          Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Colors.green[400]!, Colors.green[600]!],
-              ),
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: const Icon(Icons.videocam, color: Colors.white, size: 24),
-          ),
-          const SizedBox(width: 16),
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'FaceTime',
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-                Text(
-                  'Video Calls & Meetings',
-                  style: TextStyle(fontSize: 16, color: Colors.grey),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildJayContactCard() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      padding: const EdgeInsets.all(24),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -262,7 +219,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
                     child: Center(
                       child: Text(
                         _jayContact.avatar,
-                        style: const TextStyle(fontSize: 40),
+                        style: const TextStyle(fontSize: 12),
                       ),
                     ),
                   ),
@@ -289,7 +246,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
                     Text(
                       _jayContact.name,
                       style: const TextStyle(
-                        fontSize: 24,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
@@ -298,7 +255,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
                     Text(
                       _jayContact.title,
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 12,
                         color: Colors.white.withOpacity(0.9),
                       ),
                     ),
@@ -316,7 +273,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
                         'Available for meetings',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 10,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -358,111 +315,16 @@ class _FacetimeScreenState extends State<FacetimeScreen>
     );
   }
 
-  Widget _buildQuickActions() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Quick Actions',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: _buildQuickActionCard(
-                  'Schedule\nMeeting',
-                  Icons.calendar_today,
-                  Colors.blue,
-                  () => _showScheduleMeetingDialog(),
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: _buildQuickActionCard(
-                  'Join\nMeeting',
-                  Icons.meeting_room,
-                  Colors.orange,
-                  _joinMeeting,
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: _buildQuickActionCard(
-                  'Share\nContact',
-                  Icons.share,
-                  Colors.purple,
-                  _shareContact,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQuickActionCard(
-    String title,
-    IconData icon,
-    Color color,
-    VoidCallback onTap,
-  ) {
-    return GestureDetector(
-      onTap: () {
-        onTap();
-        HapticFeedback.lightImpact();
-      },
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.grey[900],
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey[800]!),
-        ),
-        child: Column(
-          children: [
-            Container(
-              width: 50,
-              height: 50,
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(25),
-              ),
-              child: Icon(icon, color: color, size: 24),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildRecentCalls() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
             'Recent',
             style: TextStyle(
-              fontSize: 20,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
@@ -486,11 +348,11 @@ class _FacetimeScreenState extends State<FacetimeScreen>
       child: Row(
         children: [
           CircleAvatar(
-            radius: 25,
+            radius: 20,
             backgroundColor: Colors.grey[800],
             child: Text(
               call.contact.avatar,
-              style: const TextStyle(fontSize: 24),
+              style: const TextStyle(fontSize: 12),
             ),
           ),
           const SizedBox(width: 16),
@@ -609,7 +471,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
                             child: Center(
                               child: Text(
                                 _jayContact.avatar,
-                                style: const TextStyle(fontSize: 80),
+                                style: const TextStyle(fontSize: 30),
                               ),
                             ),
                           ),
@@ -622,14 +484,14 @@ class _FacetimeScreenState extends State<FacetimeScreen>
                       _jayContact.name,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 24,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 8),
                     const Text(
                       'Connecting...',
-                      style: TextStyle(color: Colors.grey, fontSize: 16),
+                      style: TextStyle(color: Colors.grey, fontSize: 12),
                     ),
                   ],
                 ),
@@ -649,7 +511,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
                   border: Border.all(color: Colors.white, width: 2),
                 ),
                 child: const Center(
-                  child: Text('📱', style: TextStyle(fontSize: 40)),
+                  child: Text('📱', style: TextStyle(fontSize: 30)),
                 ),
               ),
             ),
@@ -719,7 +581,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
             _buildScheduleHeader(),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(8),
                 child: _buildScheduleForm(),
               ),
             ),
@@ -731,7 +593,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
 
   Widget _buildScheduleHeader() {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
@@ -756,7 +618,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
           const Text(
             'Schedule Meeting',
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: Colors.black,
             ),
@@ -814,7 +676,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
         Text(
           label,
           style: const TextStyle(
-            fontSize: 16,
+            fontSize: 12,
             fontWeight: FontWeight.w600,
             color: Colors.black87,
           ),
@@ -822,8 +684,10 @@ class _FacetimeScreenState extends State<FacetimeScreen>
         const SizedBox(height: 8),
         TextField(
           controller: controller,
+          style: const TextStyle(fontSize: 10),
           maxLines: maxLines,
           decoration: InputDecoration(
+            hintStyle: const TextStyle(fontSize: 10),
             hintText: hint,
             prefixIcon: Icon(icon, color: Colors.grey),
             border: OutlineInputBorder(
@@ -847,19 +711,19 @@ class _FacetimeScreenState extends State<FacetimeScreen>
         const Text(
           'Date & Time',
           style: TextStyle(
-            fontSize: 16,
+            fontSize: 10,
             fontWeight: FontWeight.w600,
             color: Colors.black87,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         Row(
           children: [
             Expanded(
               child: GestureDetector(
                 onTap: _selectDate,
                 child: Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.grey[300]!),
                     borderRadius: BorderRadius.circular(12),
@@ -868,7 +732,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
                     children: [
                       Text(
                         _formatDate(_selectedDate),
-                        style: const TextStyle(fontSize: 16),
+                        style: const TextStyle(fontSize: 10),
                       ),
                     ],
                   ),
@@ -880,18 +744,16 @@ class _FacetimeScreenState extends State<FacetimeScreen>
               child: GestureDetector(
                 onTap: _selectTime,
                 child: Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.grey[300]!),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.access_time, color: Colors.grey),
-                      const SizedBox(width: 12),
                       Text(
                         _selectedTime.format(context),
-                        style: const TextStyle(fontSize: 16),
+                        style: const TextStyle(fontSize: 10),
                       ),
                     ],
                   ),
@@ -911,7 +773,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
         const Text(
           'Duration',
           style: TextStyle(
-            fontSize: 16,
+            fontSize: 10,
             fontWeight: FontWeight.w600,
             color: Colors.black87,
           ),
@@ -940,10 +802,10 @@ class _FacetimeScreenState extends State<FacetimeScreen>
         HapticFeedback.lightImpact();
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         decoration: BoxDecoration(
           color: isSelected ? Colors.green : Colors.grey[100],
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? Colors.green : Colors.grey[300]!,
           ),
@@ -951,6 +813,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
         child: Text(
           label,
           style: TextStyle(
+            fontSize: 12,
             color: isSelected ? Colors.white : Colors.black87,
             fontWeight: FontWeight.w500,
           ),
@@ -976,7 +839,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
             child: const Text(
               'Schedule Meeting',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
               ),
@@ -1002,7 +865,7 @@ class _FacetimeScreenState extends State<FacetimeScreen>
             child: const Text(
               'Cancel',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: Colors.grey,
               ),
@@ -1314,14 +1177,6 @@ Your Portfolio App
   void _addToCalendar(ScheduledMeeting meeting) {
     // Simulate adding to calendar
     _showStatusMessage('Meeting added to calendar & email sent to Jay!');
-  }
-
-  void _joinMeeting() {
-    _showStatusMessage('Joining meeting...');
-  }
-
-  void _shareContact() {
-    _showStatusMessage('Sharing Jay\'s contact information');
   }
 
   String _formatCallTime(DateTime time) {

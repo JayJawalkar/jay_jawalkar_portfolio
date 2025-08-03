@@ -96,7 +96,7 @@ class _NotesScreenState extends State<NotesScreen> {
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: '',
+      title: 'Notes',
       onBack: widget.onBack,
       child: _buildCurrentView(),
     );
@@ -119,26 +119,10 @@ class _NotesScreenState extends State<NotesScreen> {
     return Column(
       children: [
         // Header
-        Container(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Folders',
-                style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold),
-              ),
-              IconButton(
-                icon: const Icon(Icons.edit, color: Colors.blue),
-                onPressed: () {},
-              ),
-            ],
-          ),
-        ),
         // Search Bar
         Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          margin: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           decoration: BoxDecoration(
             color: Colors.grey[200],
             borderRadius: BorderRadius.circular(10),
@@ -162,7 +146,7 @@ class _NotesScreenState extends State<NotesScreen> {
         // Folders List
         Expanded(
           child: ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             itemCount: folders.length,
             itemBuilder: (context, index) {
               final folder = folders[index];
@@ -175,7 +159,7 @@ class _NotesScreenState extends State<NotesScreen> {
                 },
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 8),
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
@@ -203,7 +187,7 @@ class _NotesScreenState extends State<NotesScreen> {
                         child: Text(
                           folder.name,
                           style: const TextStyle(
-                            fontSize: 16,
+                            fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -211,7 +195,7 @@ class _NotesScreenState extends State<NotesScreen> {
                       Text(
                         '${folder.notes.length}',
                         style: const TextStyle(
-                          fontSize: 16,
+                          fontSize: 12,
                           color: Colors.grey,
                         ),
                       ),
@@ -248,7 +232,7 @@ class _NotesScreenState extends State<NotesScreen> {
       children: [
         // Header
         Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(8),
           child: Row(
             children: [
               GestureDetector(
@@ -267,7 +251,7 @@ class _NotesScreenState extends State<NotesScreen> {
                 child: Text(
                   currentFolder.name,
                   style: const TextStyle(
-                    fontSize: 34,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -281,8 +265,8 @@ class _NotesScreenState extends State<NotesScreen> {
         ),
         // Search Bar
         Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          margin: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           decoration: BoxDecoration(
             color: Colors.grey[200],
             borderRadius: BorderRadius.circular(10),
@@ -310,11 +294,11 @@ class _NotesScreenState extends State<NotesScreen> {
                   ? const Center(
                     child: Text(
                       'No Notes',
-                      style: TextStyle(fontSize: 18, color: Colors.grey),
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
                     ),
                   )
                   : ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
                     itemCount: filteredNotes.length,
                     itemBuilder: (context, index) {
                       final note = filteredNotes[index];
@@ -328,7 +312,7 @@ class _NotesScreenState extends State<NotesScreen> {
                         },
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 8),
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
@@ -351,7 +335,7 @@ class _NotesScreenState extends State<NotesScreen> {
                                     child: Text(
                                       note.title,
                                       style: const TextStyle(
-                                        fontSize: 16,
+                                        fontSize: 10,
                                         fontWeight: FontWeight.w600,
                                       ),
                                       maxLines: 1,
@@ -361,7 +345,7 @@ class _NotesScreenState extends State<NotesScreen> {
                                   Text(
                                     _formatDate(note.lastModified),
                                     style: const TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 10,
                                       color: Colors.grey,
                                     ),
                                   ),
@@ -371,7 +355,7 @@ class _NotesScreenState extends State<NotesScreen> {
                               Text(
                                 note.content.replaceAll('\n', ' '),
                                 style: const TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 12,
                                   color: Colors.grey,
                                 ),
                                 maxLines: 2,
@@ -386,7 +370,7 @@ class _NotesScreenState extends State<NotesScreen> {
         ),
         // Compose Button
         Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -413,7 +397,7 @@ class _NotesScreenState extends State<NotesScreen> {
       children: [
         // Header
         Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(8),
           child: Row(
             children: [
               GestureDetector(
@@ -440,7 +424,7 @@ class _NotesScreenState extends State<NotesScreen> {
         // Note Editor
         Expanded(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: TextField(
               controller: _noteController,
               focusNode: _noteFocusNode,
@@ -449,9 +433,9 @@ class _NotesScreenState extends State<NotesScreen> {
               decoration: const InputDecoration(
                 border: InputBorder.none,
                 hintText: 'Start writing...',
-                hintStyle: TextStyle(fontSize: 18, color: Colors.grey),
+                hintStyle: TextStyle(fontSize: 10, color: Colors.grey),
               ),
-              style: const TextStyle(fontSize: 18, height: 1.4),
+              style: const TextStyle(fontSize: 10, height: 1.4),
               textAlignVertical: TextAlignVertical.top,
             ),
           ),

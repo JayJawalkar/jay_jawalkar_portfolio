@@ -28,8 +28,6 @@ class _BuisnessScreenState extends State<BuisnessScreen>
   late Animation<double> _slideAnimation;
   late Animation<double> _cardFlipAnimation;
 
-  bool _showQRCode = false;
-
   // Your professional information
   final BusinessCard _businessCard = BusinessCard(
     name: 'Jay Jawalkar',
@@ -96,7 +94,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: '',
+      title: 'Buisness ',
       onBack: widget.onBack,
       child: _buildBusinessCardContent(),
     );
@@ -114,14 +112,13 @@ class _BuisnessScreenState extends State<BuisnessScreen>
       child: SafeArea(
         child: Column(
           children: [
-            _buildHeader(),
             Expanded(
               child: FadeTransition(
                 opacity: _fadeAnimation,
                 child: ScaleTransition(
                   scale: _slideAnimation,
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(10),
                     child: Column(
                       children: [
                         _buildBusinessCard(),
@@ -139,57 +136,6 @@ class _BuisnessScreenState extends State<BuisnessScreen>
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      child: Row(
-        children: [
-          Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [Colors.blue, Colors.indigo]),
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: const Icon(
-              Icons.business_center,
-              color: Colors.white,
-              size: 24,
-            ),
-          ),
-          const SizedBox(width: 16),
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Business Card',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
-                  ),
-                ),
-                Text(
-                  'Professional Profile',
-                  style: TextStyle(fontSize: 14, color: Colors.grey),
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            onPressed: _showQRCode ? _hideQRCode : _showQRCodeDialog,
-            icon: Icon(
-              _showQRCode ? Icons.close : Icons.qr_code,
-              color: Colors.blue,
-              size: 28,
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -250,7 +196,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                   child: Center(
                     child: Text(
                       _businessCard.avatar,
-                      style: const TextStyle(fontSize: 32),
+                      style: const TextStyle(fontSize: 12),
                     ),
                   ),
                 ),
@@ -273,7 +219,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                         'Flutter',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 12,
+                          fontSize: 10,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -287,7 +233,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
               _businessCard.name,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 28,
+                fontSize: 10,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -296,7 +242,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
               _businessCard.title,
               style: TextStyle(
                 color: Colors.white.withOpacity(0.9),
-                fontSize: 18,
+                fontSize: 12,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -305,7 +251,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
               _businessCard.subtitle,
               style: TextStyle(
                 color: Colors.white.withOpacity(0.7),
-                fontSize: 14,
+                fontSize: 12,
               ),
             ),
             const Spacer(),
@@ -314,14 +260,14 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                 Icon(
                   Icons.location_on,
                   color: Colors.white.withOpacity(0.8),
-                  size: 16,
+                  size: 12,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   _businessCard.location,
                   style: TextStyle(
                     color: Colors.white.withOpacity(0.8),
-                    fontSize: 14,
+                    fontSize: 12,
                   ),
                 ),
                 const Spacer(),
@@ -329,7 +275,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                   'Tap to flip',
                   style: TextStyle(
                     color: Colors.white.withOpacity(0.6),
-                    fontSize: 12,
+                    fontSize: 10,
                     fontStyle: FontStyle.italic,
                   ),
                 ),
@@ -368,7 +314,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                 'Contact Information',
                 style: TextStyle(
                   color: Colors.grey[800],
-                  fontSize: 18,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -383,7 +329,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                 _businessCard.experience,
                 style: TextStyle(
                   color: Colors.blue[600],
-                  fontSize: 16,
+                  fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -392,7 +338,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                 'Tap to flip back',
                 style: TextStyle(
                   color: Colors.grey[500],
-                  fontSize: 12,
+                  fontSize: 10,
                   fontStyle: FontStyle.italic,
                 ),
               ),
@@ -411,7 +357,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
         Expanded(
           child: Text(
             text,
-            style: TextStyle(color: Colors.grey[700], fontSize: 14),
+            style: TextStyle(color: Colors.grey[700], fontSize: 12),
           ),
         ),
       ],
@@ -469,13 +415,13 @@ class _BuisnessScreenState extends State<BuisnessScreen>
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: Colors.white, size: 20),
+            Icon(icon, color: Colors.white, size: 15),
             const SizedBox(width: 8),
             Text(
               label,
               style: const TextStyle(
                 color: Colors.white,
-                fontSize: 16,
+                fontSize: 10,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -509,7 +455,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
               Text(
                 'Technical Skills',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: Colors.grey[800],
                 ),
@@ -538,7 +484,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                       skill,
                       style: TextStyle(
                         color: Colors.blue[700],
-                        fontSize: 12,
+                        fontSize: 10,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -578,7 +524,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
               Text(
                 'Connect With Me',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: Colors.grey[800],
                 ),
@@ -635,7 +581,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
         HapticFeedback.lightImpact();
       },
       child: Container(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: color.withOpacity(0.1),
           borderRadius: BorderRadius.circular(12),
@@ -650,7 +596,7 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                 color: color,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(icon, color: Colors.white, size: 20),
+              child: Icon(icon, color: Colors.white, size: 12),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -661,13 +607,13 @@ class _BuisnessScreenState extends State<BuisnessScreen>
                     title,
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
-                      fontSize: 16,
+                      fontSize: 10,
                       color: Colors.grey[800],
                     ),
                   ),
                   Text(
                     subtitle,
-                    style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                    style: TextStyle(fontSize: 10, color: Colors.grey[600]),
                   ),
                 ],
               ),
@@ -687,95 +633,6 @@ class _BuisnessScreenState extends State<BuisnessScreen>
       _cardFlipController.forward();
     }
     HapticFeedback.lightImpact();
-  }
-
-  void _showQRCodeDialog() {
-    setState(() {
-      _showQRCode = true;
-    });
-
-    showDialog(
-      context: context,
-      builder:
-          (context) => Dialog(
-            backgroundColor: Colors.transparent,
-            child: Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'QR Code',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.grey[800],
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Container(
-                    width: 200,
-                    height: 200,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[100],
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.grey[300]!),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.qr_code, size: 80, color: Colors.grey[400]),
-                        const SizedBox(height: 8),
-                        Text(
-                          'QR Code for\nJay Jawalkar',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.grey[600],
-                            fontSize: 14,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    'Scan to get contact information',
-                    style: TextStyle(color: Colors.grey[600], fontSize: 14),
-                  ),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      setState(() {
-                        _showQRCode = false;
-                      });
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text(
-                      'Close',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-    );
-  }
-
-  void _hideQRCode() {
-    setState(() {
-      _showQRCode = false;
-    });
   }
 
   void _saveContact() {

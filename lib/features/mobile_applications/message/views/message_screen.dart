@@ -136,7 +136,7 @@ class _MessageScreenState extends State<MessageScreen>
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: '',
+      title: 'Messages',
       onBack: widget.onBack,
       child: _buildMessageContent(),
     );
@@ -158,7 +158,6 @@ class _MessageScreenState extends State<MessageScreen>
   Widget _buildConversationsList() {
     return Column(
       children: [
-        _buildTopBar(),
         _buildQuickMessageToJay(),
         Expanded(child: _buildActualConversationsList()), // Fixed!
       ],
@@ -186,7 +185,7 @@ class _MessageScreenState extends State<MessageScreen>
             backgroundColor: Colors.grey[300],
             child: Text(
               conversation.contact.avatar,
-              style: const TextStyle(fontSize: 24),
+              style: const TextStyle(fontSize: 16),
             ),
           ),
           if (conversation.contact.isOnline)
@@ -207,11 +206,11 @@ class _MessageScreenState extends State<MessageScreen>
       ),
       title: Text(
         conversation.contact.name,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
       ),
       subtitle: Text(
         conversation.lastMessage,
-        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+        style: TextStyle(fontSize: 10, color: Colors.grey[600]),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
@@ -221,7 +220,7 @@ class _MessageScreenState extends State<MessageScreen>
         children: [
           Text(
             conversation.timestamp,
-            style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+            style: TextStyle(fontSize: 10, color: Colors.grey[500]),
           ),
           if (conversation.unreadCount > 0)
             Container(
@@ -235,7 +234,7 @@ class _MessageScreenState extends State<MessageScreen>
                 conversation.unreadCount.toString(),
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 12,
+                  fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -246,46 +245,10 @@ class _MessageScreenState extends State<MessageScreen>
     );
   }
 
-  Widget _buildTopBar() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 1,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Row(
-          children: [
-            const Text(
-              'Messages',
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
-            ),
-            const Spacer(),
-            IconButton(
-              icon: const Icon(Icons.edit_square, color: Colors.blue),
-              onPressed: _showNewMessageOptions,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildQuickMessageToJay() {
     return Container(
-      margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [Colors.blue[50]!, Colors.blue[100]!],
@@ -298,17 +261,17 @@ class _MessageScreenState extends State<MessageScreen>
       child: Row(
         children: [
           Container(
-            width: 60,
-            height: 60,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
               color: Colors.blue,
               borderRadius: BorderRadius.circular(30),
             ),
             child: const Center(
-              child: Text('👨‍💻', style: TextStyle(fontSize: 28)),
+              child: Text('👨‍💻', style: TextStyle(fontSize: 16)),
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,7 +279,7 @@ class _MessageScreenState extends State<MessageScreen>
                 const Text(
                   'Message Jay Jawalkar',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: Colors.black87,
                   ),
@@ -324,13 +287,13 @@ class _MessageScreenState extends State<MessageScreen>
                 const SizedBox(height: 4),
                 Text(
                   _jayContact.phoneNumber,
-                  style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                  style: TextStyle(fontSize: 10, color: Colors.grey[600]),
                 ),
                 const SizedBox(height: 8),
                 const Text(
                   'Send me a message!',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 10,
                     color: Colors.blue,
                     fontWeight: FontWeight.w600,
                   ),
@@ -367,7 +330,7 @@ class _MessageScreenState extends State<MessageScreen>
 
   Widget _buildChatHeader(Conversation conversation) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: Colors.white,
         boxShadow: [
@@ -392,11 +355,11 @@ class _MessageScreenState extends State<MessageScreen>
               },
             ),
             CircleAvatar(
-              radius: 20,
+              radius: 12,
               backgroundColor: Colors.grey[300],
               child: Text(
                 conversation.contact.avatar,
-                style: const TextStyle(fontSize: 20),
+                style: const TextStyle(fontSize: 8),
               ),
             ),
             const SizedBox(width: 12),
@@ -407,13 +370,13 @@ class _MessageScreenState extends State<MessageScreen>
                   Text(
                     conversation.contact.name,
                     style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   Text(
                     conversation.contact.lastSeen,
-                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                    style: TextStyle(fontSize: 10, color: Colors.grey[600]),
                   ),
                 ],
               ),
@@ -460,7 +423,7 @@ class _MessageScreenState extends State<MessageScreen>
               backgroundColor: Colors.grey[300],
               child: Text(
                 _jayContact.avatar,
-                style: const TextStyle(fontSize: 16),
+                style: const TextStyle(fontSize: 12),
               ),
             ),
             const SizedBox(width: 8),
@@ -486,7 +449,7 @@ class _MessageScreenState extends State<MessageScreen>
                     message.text,
                     style: TextStyle(
                       color: message.isFromMe ? Colors.white : Colors.black,
-                      fontSize: 16,
+                      fontSize: 10,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -500,7 +463,7 @@ class _MessageScreenState extends State<MessageScreen>
                               message.isFromMe
                                   ? Colors.white.withOpacity(0.7)
                                   : Colors.grey[600],
-                          fontSize: 12,
+                          fontSize: 10,
                         ),
                       ),
                       if (message.isFromMe) ...[
@@ -529,7 +492,7 @@ class _MessageScreenState extends State<MessageScreen>
             CircleAvatar(
               radius: 16,
               backgroundColor: Colors.blue[100],
-              child: const Text('👤', style: TextStyle(fontSize: 16)),
+              child: const Text('👤', style: TextStyle(fontSize: 10)),
             ),
           ],
         ],
@@ -550,7 +513,7 @@ class _MessageScreenState extends State<MessageScreen>
                 backgroundColor: Colors.grey[300],
                 child: Text(
                   _jayContact.avatar,
-                  style: const TextStyle(fontSize: 16),
+                  style: const TextStyle(fontSize: 10),
                 ),
               ),
               const SizedBox(width: 8),
@@ -627,10 +590,7 @@ class _MessageScreenState extends State<MessageScreen>
           children: [
             Expanded(
               child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: Colors.grey[100],
                   borderRadius: BorderRadius.circular(24),
@@ -641,7 +601,12 @@ class _MessageScreenState extends State<MessageScreen>
                       child: TextField(
                         controller: _messageController,
                         focusNode: _messageFocusNode,
+
                         decoration: const InputDecoration(
+                          hintStyle: TextStyle(
+                            color: Colors.grey,
+                            fontSize: 10,
+                          ),
                           hintText: 'iMessage',
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.zero,
@@ -652,11 +617,19 @@ class _MessageScreenState extends State<MessageScreen>
                     ),
                     if (!_isComposingMessage) ...[
                       IconButton(
-                        icon: const Icon(Icons.camera_alt, color: Colors.grey),
+                        icon: const Icon(
+                          Icons.camera_alt,
+                          color: Colors.grey,
+                          size: 16,
+                        ),
                         onPressed: _attachPhoto,
                       ),
                       IconButton(
-                        icon: const Icon(Icons.mic, color: Colors.grey),
+                        icon: const Icon(
+                          Icons.mic,
+                          color: Colors.grey,
+                          size: 16,
+                        ),
                         onPressed: _startVoiceMessage,
                       ),
                     ],
@@ -791,75 +764,6 @@ class _MessageScreenState extends State<MessageScreen>
     } else {
       return 'now';
     }
-  }
-
-  void _showNewMessageOptions() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder:
-          (context) => Container(
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  margin: const EdgeInsets.symmetric(vertical: 8),
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[300],
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: [
-                      const Text(
-                        'New Message',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: Colors.blue,
-                          child: Text(_jayContact.avatar),
-                        ),
-                        title: Text(_jayContact.name),
-                        subtitle: Text(_jayContact.phoneNumber),
-                        trailing: const Icon(Icons.message, color: Colors.blue),
-                        onTap: () {
-                          Navigator.pop(context);
-                          _openChatWithJay();
-                        },
-                      ),
-                      const SizedBox(height: 20),
-                      ElevatedButton(
-                        onPressed: () => Navigator.pop(context),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.grey[100],
-                          foregroundColor: Colors.black,
-                          minimumSize: const Size(double.infinity, 50),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: const Text('Cancel'),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-    );
   }
 
   void _makeCall(Contact contact) {

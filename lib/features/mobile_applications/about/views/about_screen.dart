@@ -1,6 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:jay_jawalkar/constants/base_app.dart';
-import 'package:jay_jawalkar/constants/constant_widget.dart';
+import 'package:jay_jawalkar/constants/constants.dart';
 
 class AboutScreen extends StatefulWidget {
   final double frameHeight;
@@ -28,46 +29,159 @@ class _AboutScreenState extends State<AboutScreen> {
       frameAspectRatio: widget.frameAspectRatio,
       title: 'About',
       onBack: widget.onBack,
-      color: Colors.white.withAlpha(245),
+      color: const Color(0xFFF2F2F7), // iOS background color
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            _buildHeaderSection(),
+            const SizedBox(height: 20),
+            _buildInfoSection('Personal Information', [
+              {'title': 'Name', 'subtitle': 'Jay Jawalkar'},
+              {'title': 'Education', 'subtitle': 'Computer Engineering'},
+              {'title': 'Experience', 'subtitle': '2+ Years'},
+            ]),
+            const SizedBox(height: 16),
+            _buildInfoSection('Professional', [
+              {'title': 'Designation', 'subtitle': 'Flutter Dev'},
+              {'title': 'Status', 'subtitle': 'Open to Work'},
+              {'title': 'Workplace', 'subtitle': 'Uddhav Innovations'},
+              {'title': 'Internship', 'subtitle': 'FTFL Technologies'},
+            ]),
+            const SizedBox(height: 16),
+            _buildInfoSection('App Information', [
+              {'title': 'Live Applications', 'subtitle': '2'},
+              {'title': 'Version', 'subtitle': '1.0.2'},
+            ]),
+            const SizedBox(height: 20),
+            _buildFooterSection(),
+            const SizedBox(height: 30),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeaderSection() {
+    return Container(
+      padding: const EdgeInsets.only(top: 20, bottom: 16),
       child: Column(
         children: [
-          customContainer(
-            bRadius: 10,
-            hMargin: 10,
-            vPadding: 5,
-            hPadding: 5,
-            child: Column(
-              children: [
-                _nameRow(title: 'Name', subtitle: 'Jay Jawalkar'),
-                _nameRow(title: 'Experience', subtitle: '2+ Years'),
-                _nameRow(title: 'Education', subtitle: 'Computer Engineering'),
-                _nameRow(title: 'Live Applications', subtitle: '2'),
-                _nameRow(title: 'Version', subtitle: '1.0.2'),
+          Container(
+            height: 100,
+            width: 100,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.grey.shade200,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.1),
+                  blurRadius: 10,
+                  spreadRadius: 1,
+                ),
+              ],
+              image: const DecorationImage(
+                image: AssetImage(Constants.myPhoto),
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            'Jay Jawalkar',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: CupertinoColors.black,
+            ),
+          ),
+          Text(
+            'Flutter Developer',
+            style: TextStyle(fontSize: 10, color: CupertinoColors.systemGrey),
+          ),
+        ],
+      ),
+    );
+  }
 
-                _nameRow(title: 'Job/Work', subtitle: 'Uddhav Innovations'),
-              ],
+  Widget _buildInfoSection(
+    String sectionTitle,
+    List<Map<String, String>> items,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 8, right: 8, bottom: 5),
+          child: Text(
+            sectionTitle.toUpperCase(),
+            style: TextStyle(
+              fontSize: 10,
+              color: CupertinoColors.systemGrey,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 0.5,
             ),
           ),
-          SizedBox(height: 20),
-          customContainer(
-            bRadius: 10,
-            hMargin: 10,
-            vPadding: 5,
-            hPadding: 5,
-            child: Column(
-              children: [
-                _nameRow(title: 'Designation', subtitle: 'Flutter Dev'),
-                _nameRow(title: 'Status', subtitle: 'Open to Work'),
-                _nameRow(title: 'Internship', subtitle: 'FTFL Technologies'),
-              ],
-            ),
+        ),
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: BoxDecoration(
+            color: CupertinoColors.white,
+            borderRadius: BorderRadius.circular(10),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 5,
+                spreadRadius: 0,
+                offset: const Offset(0, 1),
+              ),
+            ],
           ),
-          SizedBox(height: 20),
-          Center(
+          child: Column(
+            children:
+                items.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final item = entry.value;
+                  return Column(
+                    children: [
+                      _iosStyleListTile(
+                        title: item['title'] ?? '',
+                        subtitle: item['subtitle'] ?? '',
+                        showDivider: index < items.length - 1,
+                      ),
+                    ],
+                  );
+                }).toList(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFooterSection() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE5F2FF), // Light blue background
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: CupertinoColors.systemBlue.withOpacity(0.3)),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            CupertinoIcons.info_circle,
+            color: CupertinoColors.systemBlue,
+            size: 20,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
             child: Text(
-              'Do explore all the applications each and every application tells something about me and my skills',
-              style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-              textAlign: TextAlign.center,
+              'Do explore all the applications. Each application showcases different aspects of my skills and experience.',
+              style: TextStyle(
+                fontSize: 10,
+                color: CupertinoColors.systemBlue.withOpacity(0.8),
+                height: 1.4,
+              ),
             ),
           ),
         ],
@@ -76,27 +190,48 @@ class _AboutScreenState extends State<AboutScreen> {
   }
 }
 
-Widget _nameRow({required String title, required String subtitle}) {
-  return customContainer(
-    bRadius: 0,
-    hPadding: 2,
-    vPadding: 8,
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.black,
-            fontWeight: FontWeight.w700,
+class _iosStyleListTile extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final bool showDivider;
+
+  const _iosStyleListTile({
+    required this.title,
+    required this.subtitle,
+    this.showDivider = true,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        border:
+            showDivider
+                ? Border(
+                  bottom: BorderSide(
+                    color: CupertinoColors.systemGrey5,
+                    width: 0.5,
+                  ),
+                )
+                : null,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(fontSize: 12, color: CupertinoColors.black),
           ),
-        ),
-        Text(
-          subtitle,
-          style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
-        ),
-      ],
-    ),
-  );
+          Text(
+            subtitle,
+            style: const TextStyle(
+              fontSize: 12,
+              color: CupertinoColors.systemGrey,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

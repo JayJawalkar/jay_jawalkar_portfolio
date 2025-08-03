@@ -114,8 +114,14 @@ class _GithubScreenState extends State<GithubScreen> {
         selectedItemColor: Colors.blue,
         unselectedItemColor: Colors.grey,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home, size: 25),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person, size: 25),
+            label: 'Profile',
+          ),
         ],
       ),
     );
@@ -126,7 +132,7 @@ class _GithubScreenState extends State<GithubScreen> {
       return const Center(child: Text("Failed to load data"));
     }
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -135,11 +141,11 @@ class _GithubScreenState extends State<GithubScreen> {
             children: [
               const Text(
                 'Home',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
               ),
               const Spacer(),
               IconButton(
-                icon: const Icon(Icons.search, color: Colors.blue),
+                icon: const Icon(Icons.search, color: Colors.blue, size: 16),
                 onPressed: () => _launchUrl('https://github.com/search'),
               ),
               IconButton(
@@ -154,7 +160,7 @@ class _GithubScreenState extends State<GithubScreen> {
           // My Work section
           const Text(
             'My Work',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
 
@@ -215,9 +221,9 @@ class _GithubScreenState extends State<GithubScreen> {
           // Favorites section
           const Text(
             'Favorites',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
 
           if (repos.isNotEmpty) ...[
             _buildFavoriteRepo(repos[0]),
@@ -225,12 +231,12 @@ class _GithubScreenState extends State<GithubScreen> {
             if (repos.length > 1) _buildFavoriteRepo(repos[1]),
           ],
 
-          const SizedBox(height: 24),
+          const SizedBox(height: 12),
 
           // All Repositories section
           const Text(
             'All Repositories',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
 
@@ -258,12 +264,12 @@ class _GithubScreenState extends State<GithubScreen> {
                 color: color,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(icon, color: Colors.white, size: 20),
+              child: Icon(icon, color: Colors.white, size: 15),
             ),
             const SizedBox(width: 16),
             Text(
               title,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
             ),
           ],
         ),
@@ -294,12 +300,12 @@ class _GithubScreenState extends State<GithubScreen> {
                 children: [
                   Text(
                     '${userData!['login']}',
-                    style: const TextStyle(fontSize: 12, color: Colors.grey),
+                    style: const TextStyle(fontSize: 10, color: Colors.grey),
                   ),
                   Text(
                     repo['name'] ?? '',
                     style: const TextStyle(
-                      fontSize: 14,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -334,7 +340,7 @@ class _GithubScreenState extends State<GithubScreen> {
                   child: Text(
                     repo['name'] ?? '',
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: Colors.blue,
                     ),
@@ -361,7 +367,7 @@ class _GithubScreenState extends State<GithubScreen> {
               const SizedBox(height: 8),
               Text(
                 repo['description'],
-                style: const TextStyle(fontSize: 14, color: Colors.grey),
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -372,26 +378,26 @@ class _GithubScreenState extends State<GithubScreen> {
                 if (repo['language'] != null) ...[
                   _buildLanguageDot(repo['language']),
                   const SizedBox(width: 4),
-                  Text(repo['language'], style: const TextStyle(fontSize: 12)),
+                  Text(repo['language'], style: const TextStyle(fontSize: 10)),
                   const SizedBox(width: 16),
                 ],
                 const Icon(Icons.star, size: 16, color: Colors.amber),
                 const SizedBox(width: 4),
                 Text(
                   "${repo['stargazers_count'] ?? 0}",
-                  style: const TextStyle(fontSize: 12),
+                  style: const TextStyle(fontSize: 10),
                 ),
                 const SizedBox(width: 16),
                 const Icon(Icons.call_split, size: 16, color: Colors.grey),
                 const SizedBox(width: 4),
                 Text(
                   "${repo['forks_count'] ?? 0}",
-                  style: const TextStyle(fontSize: 12),
+                  style: const TextStyle(fontSize: 10),
                 ),
                 const Spacer(),
                 Text(
                   _formatDate(repo['updated_at']),
-                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                  style: const TextStyle(fontSize: 10, color: Colors.grey),
                 ),
               ],
             ),
@@ -435,46 +441,11 @@ class _GithubScreenState extends State<GithubScreen> {
                         userData!['login'] ?? '',
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 20,
+                          fontSize: 12,
                         ),
                       ),
                     ),
                     const SizedBox(height: 8),
-                    GestureDetector(
-                      onTap:
-                          () =>
-                              _launchUrl('https://github.com/settings/profile'),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.grey[100],
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          children: const [
-                            Icon(
-                              Icons.emoji_emotions_outlined,
-                              size: 18,
-                              color: Colors.grey,
-                            ),
-                            SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                "Set your status",
-                                style: TextStyle(
-                                  color: Colors.grey,
-                                  fontSize: 14,
-                                ),
-                              ),
-                            ),
-                            Icon(Icons.edit, size: 16, color: Colors.grey),
-                          ],
-                        ),
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -506,12 +477,12 @@ class _GithubScreenState extends State<GithubScreen> {
                 const SizedBox(width: 4),
                 Text(
                   "${userData!['followers'] ?? 0} followers",
-                  style: const TextStyle(fontSize: 14),
+                  style: const TextStyle(fontSize: 12),
                 ),
                 const Text(" • "),
                 Text(
                   "${userData!['following'] ?? 0} following",
-                  style: const TextStyle(fontSize: 14),
+                  style: const TextStyle(fontSize: 12),
                 ),
               ],
             ),
@@ -524,7 +495,7 @@ class _GithubScreenState extends State<GithubScreen> {
               const SizedBox(width: 8),
               const Text(
                 "Popular",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
               ),
             ],
           ),
@@ -615,7 +586,7 @@ class _GithubScreenState extends State<GithubScreen> {
                   userData!['login'] ?? '',
                   style: const TextStyle(
                     fontWeight: FontWeight.w500,
-                    fontSize: 13,
+                    fontSize: 12,
                   ),
                 ),
               ],
@@ -623,7 +594,7 @@ class _GithubScreenState extends State<GithubScreen> {
             const SizedBox(height: 8),
             Text(
               repo['name'] ?? '',
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
             ),
             const Spacer(),
             Row(
@@ -632,7 +603,7 @@ class _GithubScreenState extends State<GithubScreen> {
                 const SizedBox(width: 4),
                 Text(
                   "${repo['stargazers_count'] ?? 0}",
-                  style: const TextStyle(fontSize: 13),
+                  style: const TextStyle(fontSize: 12),
                 ),
                 const SizedBox(width: 12),
                 if (repo['language'] != null) ...[
@@ -641,7 +612,7 @@ class _GithubScreenState extends State<GithubScreen> {
                   Flexible(
                     child: Text(
                       repo['language'] ?? '',
-                      style: const TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 12),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -714,12 +685,12 @@ class _GithubScreenState extends State<GithubScreen> {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
             ),
           ),
           Text(
             value,
-            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
           ),
         ],
       ),
@@ -748,5 +719,4 @@ class _GithubScreenState extends State<GithubScreen> {
       return '';
     }
   }
-
 }

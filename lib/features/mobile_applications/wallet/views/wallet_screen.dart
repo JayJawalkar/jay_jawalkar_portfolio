@@ -90,7 +90,7 @@ class _WalletScreenState extends State<WalletScreen>
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: '',
+      title: 'Wallet',
       onBack: widget.onBack,
       child: _buildCoffeeContent(),
     );
@@ -105,7 +105,7 @@ class _WalletScreenState extends State<WalletScreen>
           child: ScaleTransition(
             scale: _scaleAnimation,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(2),
               child: Column(
                 children: [
                   // Header
@@ -149,19 +149,19 @@ class _WalletScreenState extends State<WalletScreen>
         const Text(
           'Buy Me Coffee',
           style: TextStyle(
-            fontSize: 34,
+            fontSize: 12,
             fontWeight: FontWeight.bold,
             color: Colors.black87,
           ),
         ),
         const Spacer(),
         Container(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             color: Colors.brown.withOpacity(0.1),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: const Text('☕', style: TextStyle(fontSize: 24)),
+          child: const Text('☕', style: TextStyle(fontSize: 18)),
         ),
       ],
     );
@@ -169,8 +169,8 @@ class _WalletScreenState extends State<WalletScreen>
 
   Widget _buildCoffeeIllustration() {
     return Container(
-      width: 150,
-      height: 150,
+      width: 60,
+      height: 60,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [Colors.brown[400]!, Colors.brown[600]!],
@@ -186,7 +186,7 @@ class _WalletScreenState extends State<WalletScreen>
           ),
         ],
       ),
-      child: const Center(child: Text('☕', style: TextStyle(fontSize: 80))),
+      child: const Center(child: Text('☕', style: TextStyle(fontSize: 30))),
     );
   }
 
@@ -196,7 +196,7 @@ class _WalletScreenState extends State<WalletScreen>
         const Text(
           'Support Jay\'s Work',
           style: TextStyle(
-            fontSize: 28,
+            fontSize: 12,
             fontWeight: FontWeight.bold,
             color: Colors.black87,
           ),
@@ -204,7 +204,7 @@ class _WalletScreenState extends State<WalletScreen>
         const SizedBox(height: 12),
         Text(
           'Enjoyed my projects? Buy me a coffee to fuel more amazing creations!',
-          style: TextStyle(fontSize: 16, color: Colors.grey[600], height: 1.4),
+          style: TextStyle(fontSize: 12, color: Colors.grey[600], height: 1.4),
           textAlign: TextAlign.center,
         ),
       ],
@@ -218,12 +218,12 @@ class _WalletScreenState extends State<WalletScreen>
         const Text(
           'Choose Your Coffee',
           style: TextStyle(
-            fontSize: 22,
+            fontSize: 12,
             fontWeight: FontWeight.bold,
             color: Colors.black87,
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         ...List.generate(_coffeeOptions.length, (index) {
           final coffee = _coffeeOptions[index];
           final isSelected = _selectedCoffeeIndex == index;
@@ -237,8 +237,8 @@ class _WalletScreenState extends State<WalletScreen>
             },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(20),
+              margin: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
                 color: isSelected ? Colors.brown[50] : Colors.white,
                 borderRadius: BorderRadius.circular(16),
@@ -266,7 +266,7 @@ class _WalletScreenState extends State<WalletScreen>
                     child: Center(
                       child: Text(
                         coffee.emoji,
-                        style: const TextStyle(fontSize: 24),
+                        style: const TextStyle(fontSize: 30),
                       ),
                     ),
                   ),
@@ -278,7 +278,7 @@ class _WalletScreenState extends State<WalletScreen>
                         Text(
                           coffee.name,
                           style: TextStyle(
-                            fontSize: 18,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: isSelected ? Colors.brown : Colors.black87,
                           ),
@@ -287,7 +287,7 @@ class _WalletScreenState extends State<WalletScreen>
                         Text(
                           coffee.description,
                           style: TextStyle(
-                            fontSize: 14,
+                            fontSize: 10,
                             color: Colors.grey[600],
                           ),
                         ),
@@ -299,7 +299,7 @@ class _WalletScreenState extends State<WalletScreen>
                       Text(
                         '₹${coffee.price}',
                         style: TextStyle(
-                          fontSize: 20,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                           color: isSelected ? Colors.brown : Colors.black87,
                         ),
@@ -336,7 +336,7 @@ class _WalletScreenState extends State<WalletScreen>
         'upi://pay?pa=$_upiId&pn=$_userName&am=${selectedCoffee.price}&cu=INR&tn=${selectedCoffee.name} - $_supportMessage';
 
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
@@ -353,7 +353,7 @@ class _WalletScreenState extends State<WalletScreen>
           Text(
             'Scan to Pay ₹${selectedCoffee.price}',
             style: const TextStyle(
-              fontSize: 20,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: Colors.black87,
             ),
@@ -361,13 +361,13 @@ class _WalletScreenState extends State<WalletScreen>
           const SizedBox(height: 8),
           Text(
             'for ${selectedCoffee.name}',
-            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+            style: TextStyle(fontSize: 10, color: Colors.grey[600]),
           ),
           const SizedBox(height: 20),
 
           // QR Code
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
@@ -382,7 +382,7 @@ class _WalletScreenState extends State<WalletScreen>
             ),
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 10),
 
           // UPI ID
           GestureDetector(
@@ -391,7 +391,7 @@ class _WalletScreenState extends State<WalletScreen>
               _showSnackBar('UPI ID copied to clipboard!');
             },
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
                 color: Colors.grey[100],
                 borderRadius: BorderRadius.circular(12),
@@ -405,7 +405,7 @@ class _WalletScreenState extends State<WalletScreen>
                     child: Text(
                       _upiId,
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 10,
                         fontWeight: FontWeight.w600,
                         color: Colors.black87,
                       ),
@@ -430,7 +430,7 @@ class _WalletScreenState extends State<WalletScreen>
         const Text(
           'Pay with any UPI App',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 12,
             fontWeight: FontWeight.w600,
             color: Colors.black87,
           ),
@@ -466,14 +466,14 @@ class _WalletScreenState extends State<WalletScreen>
               border: Border.all(color: color.withOpacity(0.3)),
             ),
             child: Center(
-              child: Text(emoji, style: const TextStyle(fontSize: 24)),
+              child: Text(emoji, style: const TextStyle(fontSize: 25)),
             ),
           ),
           const SizedBox(height: 8),
           Text(
             name,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: 10,
               fontWeight: FontWeight.w500,
               color: Colors.black87,
             ),
@@ -485,7 +485,7 @@ class _WalletScreenState extends State<WalletScreen>
 
   Widget _buildSupportMessage() {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [Colors.brown[50]!, Colors.orange[50]!],
@@ -497,12 +497,12 @@ class _WalletScreenState extends State<WalletScreen>
       ),
       child: Column(
         children: [
-          const Text('❤️', style: TextStyle(fontSize: 32)),
+          const Text('❤️', style: TextStyle(fontSize: 25)),
           const SizedBox(height: 12),
           const Text(
             'Thank you for your support!',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: Colors.black87,
             ),
@@ -511,13 +511,13 @@ class _WalletScreenState extends State<WalletScreen>
           Text(
             'Every coffee helps me stay motivated and create better projects for the community',
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 10,
               color: Colors.grey[700],
               height: 1.4,
             ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

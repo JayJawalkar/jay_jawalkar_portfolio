@@ -1,5 +1,7 @@
 class Constants {
   static const String iphoneFrame = 'assets/pngs/iphone.png';
+  static const String iphoneFrame1 = 'assets/pngs/iphone_frame.png';
+
   static const String iphoneWallpaper1 = 'assets/pngs/iphone_wall_1.png';
   static const String iphoneWallpaper2 = 'assets/pngs/iphone_wall_2.png';
   static const String dynamicIsland = 'assets/pngs/iphoneisland.png';

@@ -92,7 +92,7 @@ class _PhoneScreenState extends State<PhoneScreen>
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: '',
+      title: 'Phone',
       onBack: widget.onBack,
       child: _buildPhoneContent(),
     );
@@ -105,9 +105,6 @@ class _PhoneScreenState extends State<PhoneScreen>
 
     return Column(
       children: [
-        // Top Bar
-        _buildTopBar(),
-
         // Tab Content
         Expanded(
           child: TabBarView(
@@ -128,49 +125,13 @@ class _PhoneScreenState extends State<PhoneScreen>
     );
   }
 
-  Widget _buildTopBar() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 1,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Row(
-          children: [
-            const Text(
-              'Phone',
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
-            ),
-            const Spacer(),
-            IconButton(
-              icon: const Icon(Icons.person_add, color: Colors.blue),
-              onPressed: _showAddContact,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildFavoritesTab() {
     return Column(
       children: [
         // My Number Card
         Container(
-          margin: const EdgeInsets.all(16),
-          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [Colors.blue[50]!, Colors.blue[100]!],
@@ -190,7 +151,7 @@ class _PhoneScreenState extends State<PhoneScreen>
                   borderRadius: BorderRadius.circular(30),
                 ),
                 child: const Center(
-                  child: Text('👨‍💻', style: TextStyle(fontSize: 28)),
+                  child: Text('👨‍💻', style: TextStyle(fontSize: 12)),
                 ),
               ),
               const SizedBox(width: 16),
@@ -201,7 +162,7 @@ class _PhoneScreenState extends State<PhoneScreen>
                     const Text(
                       'Jay Jawalkar',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: Colors.black87,
                       ),
@@ -209,13 +170,13 @@ class _PhoneScreenState extends State<PhoneScreen>
                     const SizedBox(height: 4),
                     Text(
                       _myNumber,
-                      style: TextStyle(fontSize: 16, color: Colors.grey[600]),
+                      style: TextStyle(fontSize: 10, color: Colors.grey[600]),
                     ),
                     const SizedBox(height: 8),
                     const Text(
                       'My Number',
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 10,
                         color: Colors.blue,
                         fontWeight: FontWeight.w600,
                       ),
@@ -279,7 +240,7 @@ class _PhoneScreenState extends State<PhoneScreen>
       children: [
         // Display
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(12),
           child: Column(
             children: [
               const SizedBox(height: 40),
@@ -289,7 +250,7 @@ class _PhoneScreenState extends State<PhoneScreen>
                 child: Text(
                   _dialedNumber.isEmpty ? 'Enter number' : _dialedNumber,
                   style: TextStyle(
-                    fontSize: _dialedNumber.length > 15 ? 24 : 32,
+                    fontSize: _dialedNumber.length > 12 ? 10 : 11,
                     fontWeight: FontWeight.w300,
                     color: _dialedNumber.isEmpty ? Colors.grey : Colors.black,
                   ),
@@ -319,7 +280,7 @@ class _PhoneScreenState extends State<PhoneScreen>
         // Keypad
         Expanded(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Column(
               children: [
                 _buildKeypadRow(['1', '2', '3']),
@@ -333,7 +294,7 @@ class _PhoneScreenState extends State<PhoneScreen>
 
         // Call Button
         Container(
-          padding: const EdgeInsets.all(40),
+          padding: const EdgeInsets.all(12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -346,8 +307,8 @@ class _PhoneScreenState extends State<PhoneScreen>
                     return Transform.scale(
                       scale: _scaleAnimation.value,
                       child: Container(
-                        width: 80,
-                        height: 80,
+                        width: 40,
+                        height: 40,
                         decoration: BoxDecoration(
                           color:
                               _dialedNumber.isNotEmpty
@@ -382,12 +343,12 @@ class _PhoneScreenState extends State<PhoneScreen>
           Text(
             'No Voicemails',
             style: TextStyle(
-              fontSize: 20,
+              fontSize: 12,
               fontWeight: FontWeight.w500,
               color: Colors.grey,
             ),
           ),
-          SizedBox(height: 8),
+          SizedBox(height: 4),
           Text(
             'Voicemails will appear here',
             style: TextStyle(color: Colors.grey),
@@ -423,7 +384,7 @@ class _PhoneScreenState extends State<PhoneScreen>
                           Text(
                             number,
                             style: const TextStyle(
-                              fontSize: 28,
+                              fontSize: 12,
                               fontWeight: FontWeight.w300,
                               height: 1.0,
                             ),
@@ -452,9 +413,9 @@ class _PhoneScreenState extends State<PhoneScreen>
   Widget _buildContactTile(Contact contact, {bool showFavoriteIcon = false}) {
     return ListTile(
       leading: CircleAvatar(
-        radius: 25,
+        radius: 16,
         backgroundColor: contact.isMyNumber ? Colors.blue : Colors.grey[300],
-        child: Text(contact.avatar, style: const TextStyle(fontSize: 24)),
+        child: Text(contact.avatar, style: const TextStyle(fontSize: 10)),
       ),
       title: Row(
         children: [
@@ -462,29 +423,29 @@ class _PhoneScreenState extends State<PhoneScreen>
             child: Text(
               contact.name,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 10,
                 fontWeight:
                     contact.isMyNumber ? FontWeight.bold : FontWeight.w500,
               ),
             ),
           ),
           if (showFavoriteIcon)
-            const Icon(Icons.star, color: Colors.orange, size: 20),
+            const Icon(Icons.star, color: Colors.orange, size: 16),
         ],
       ),
       subtitle: Text(
         contact.number,
-        style: TextStyle(color: Colors.grey[600], fontSize: 14),
+        style: TextStyle(color: Colors.grey[600], fontSize: 10),
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
-            icon: const Icon(Icons.call, color: Colors.blue),
+            icon: const Icon(Icons.call, color: Colors.blue, size: 16),
             onPressed: () => _callContact(contact),
           ),
           IconButton(
-            icon: const Icon(Icons.message, color: Colors.blue),
+            icon: const Icon(Icons.message, color: Colors.blue, size: 16),
             onPressed: () => _sendMessage(contact.number),
           ),
         ],
@@ -516,12 +477,12 @@ class _PhoneScreenState extends State<PhoneScreen>
       leading: CircleAvatar(
         radius: 25,
         backgroundColor: call.isMyNumber ? Colors.blue : Colors.grey[300],
-        child: Text(call.avatar, style: const TextStyle(fontSize: 24)),
+        child: Text(call.avatar, style: const TextStyle(fontSize: 12)),
       ),
       title: Text(
         call.name,
         style: TextStyle(
-          fontSize: 16,
+          fontSize: 12,
           fontWeight: FontWeight.w500,
           color: call.callType == CallType.missed ? Colors.red : Colors.black,
         ),
@@ -532,7 +493,7 @@ class _PhoneScreenState extends State<PhoneScreen>
           const SizedBox(width: 4),
           Text(
             call.time,
-            style: TextStyle(color: Colors.grey[600], fontSize: 14),
+            style: TextStyle(color: Colors.grey[600], fontSize: 12),
           ),
         ],
       ),
@@ -548,40 +509,40 @@ class _PhoneScreenState extends State<PhoneScreen>
     return SafeArea(
       child: Column(
         children: [
-          const SizedBox(height: 60),
+          const SizedBox(height: 20),
 
           // Contact Info
-          Text('Calling...', style: TextStyle(fontSize: 18)),
+          Text('Calling...', style: TextStyle(fontSize: 12)),
           const SizedBox(height: 20),
 
           // Contact Avatar
           Container(
-            width: 150,
-            height: 150,
+            width: 60,
+            height: 60,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(width: 4),
             ),
             child: const Center(
-              child: Text('📞', style: TextStyle(fontSize: 80)),
+              child: Text('📞', style: TextStyle(fontSize: 20)),
             ),
           ),
 
-          const SizedBox(height: 30),
+          const SizedBox(height: 15),
 
           Text(
             _dialedNumber,
             style: const TextStyle(
               color: Colors.black,
-              fontSize: 32,
+              fontSize: 12,
               fontWeight: FontWeight.w300,
             ),
           ),
 
-          const SizedBox(height: 20),
+          const SizedBox(height: 15),
 
           if (_callStartTime != null)
-            Text(_getCallDuration(), style: TextStyle(fontSize: 16)),
+            Text(_getCallDuration(), style: TextStyle(fontSize: 12)),
 
           const Spacer(),
 
@@ -642,7 +603,7 @@ class _PhoneScreenState extends State<PhoneScreen>
                 color: Colors.red,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.call_end, color: Colors.white, size: 36),
+              child: const Icon(Icons.call_end, color: Colors.white, size: 20),
             ),
           ),
 
@@ -656,10 +617,10 @@ class _PhoneScreenState extends State<PhoneScreen>
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 60,
-        height: 60,
+        width: 40,
+        height: 40,
         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        child: Icon(icon, color: Colors.white, size: 28),
+        child: Icon(icon, color: Colors.white, size: 16),
       ),
     );
   }
@@ -679,14 +640,15 @@ class _PhoneScreenState extends State<PhoneScreen>
       child: SafeArea(
         top: false,
         child: TabBar(
+          labelStyle: TextStyle(fontSize: 10, fontWeight: FontWeight.w500),
           controller: _tabController,
           unselectedLabelColor: Colors.grey,
           tabs: const [
-            Tab(icon: Icon(Icons.star), text: 'Favorites'),
-            Tab(icon: Icon(Icons.schedule), text: 'Recents'),
-            Tab(icon: Icon(Icons.contacts), text: 'Contacts'),
-            Tab(icon: Icon(Icons.dialpad), text: 'Keypad'),
-            Tab(icon: Icon(Icons.voicemail), text: 'Voicemail'),
+            Tab(icon: Icon(Icons.star, size: 14), text: 'Favorites'),
+            Tab(icon: Icon(Icons.schedule, size: 14), text: 'Recents'),
+            Tab(icon: Icon(Icons.contacts, size: 14), text: 'Contacts'),
+            Tab(icon: Icon(Icons.dialpad, size: 14), text: 'Keypad'),
+            Tab(icon: Icon(Icons.voicemail, size: 14), text: 'Voicemail'),
           ],
         ),
       ),
@@ -792,10 +754,6 @@ class _PhoneScreenState extends State<PhoneScreen>
     _showStatusMessage('Opening Messages for $number');
   }
 
-  void _showAddContact() {
-    _showStatusMessage('Add Contact feature');
-  }
-
   void _showContactDetails(Contact contact) {
     showModalBottomSheet(
       context: context,
@@ -819,7 +777,7 @@ class _PhoneScreenState extends State<PhoneScreen>
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(12),
                   child: Column(
                     children: [
                       CircleAvatar(
@@ -828,27 +786,27 @@ class _PhoneScreenState extends State<PhoneScreen>
                             contact.isMyNumber ? Colors.blue : Colors.grey[300],
                         child: Text(
                           contact.avatar,
-                          style: const TextStyle(fontSize: 48),
+                          style: const TextStyle(fontSize: 25),
                         ),
                       ),
                       const SizedBox(height: 16),
                       Text(
                         contact.name,
                         style: const TextStyle(
-                          fontSize: 24,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         contact.number,
-                        style: TextStyle(fontSize: 18, color: Colors.grey[600]),
+                        style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                       ),
                       if (contact.isMyNumber) ...[
                         const SizedBox(height: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
+                            horizontal: 8,
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
@@ -913,7 +871,7 @@ class _PhoneScreenState extends State<PhoneScreen>
             child: Icon(icon, color: color),
           ),
           const SizedBox(height: 8),
-          Text(label, style: const TextStyle(fontSize: 12)),
+          Text(label, style: const TextStyle(fontSize: 10)),
         ],
       ),
     );

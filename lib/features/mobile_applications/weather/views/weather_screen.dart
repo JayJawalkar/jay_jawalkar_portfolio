@@ -327,7 +327,7 @@ class _WeatherScreenState extends State<WeatherScreen>
   Widget _buildTopBar() {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(4),
         child: Row(
           children: [
             IconButton(
@@ -377,28 +377,28 @@ class _WeatherScreenState extends State<WeatherScreen>
 
   Widget _buildWeatherPage(WeatherLocation location) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 80, 20, 100),
+      padding: const EdgeInsets.fromLTRB(5, 10, 5, 100),
       child: Column(
         children: [
           // Location and Time
           _buildLocationHeader(location),
-          const SizedBox(height: 20),
+          const SizedBox(height: 10),
 
           // Current Weather
           _buildCurrentWeather(location),
-          const SizedBox(height: 30),
+          const SizedBox(height: 10),
 
           // Hourly Forecast
           _buildHourlyForecast(location),
-          const SizedBox(height: 30),
+          const SizedBox(height: 10),
 
           // Daily Forecast
           _buildDailyForecast(location),
-          const SizedBox(height: 30),
+          const SizedBox(height: 10),
 
           // Weather Details
           _buildWeatherDetails(location),
-          const SizedBox(height: 30),
+          const SizedBox(height: 10),
 
           // Air Quality
           _buildAirQuality(location),
@@ -414,19 +414,19 @@ class _WeatherScreenState extends State<WeatherScreen>
           location.city,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 32,
+            fontSize: 12,
             fontWeight: FontWeight.w300,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           '${location.state}, ${location.country}',
-          style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 16),
+          style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 12),
         ),
         const SizedBox(height: 8),
         Text(
           _getCurrentTime(),
-          style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 14),
+          style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 10),
         ),
       ],
     );
@@ -435,13 +435,13 @@ class _WeatherScreenState extends State<WeatherScreen>
   Widget _buildCurrentWeather(WeatherLocation location) {
     return Column(
       children: [
-        Text(location.icon, style: const TextStyle(fontSize: 120)),
+        Text(location.icon, style: const TextStyle(fontSize: 25)),
         const SizedBox(height: 16),
         Text(
           '${location.currentTemp}°',
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 96,
+            fontSize: 20,
             fontWeight: FontWeight.w200,
             height: 1,
           ),
@@ -451,14 +451,14 @@ class _WeatherScreenState extends State<WeatherScreen>
           location.condition,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 20,
+            fontSize: 12,
             fontWeight: FontWeight.w300,
           ),
         ),
         const SizedBox(height: 8),
         Text(
           'H:${location.highTemp}° L:${location.lowTemp}°',
-          style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 16),
+          style: TextStyle(color: Colors.white.withOpacity(0.8), fontSize: 12),
         ),
       ],
     );
@@ -467,7 +467,7 @@ class _WeatherScreenState extends State<WeatherScreen>
   Widget _buildHourlyForecast(WeatherLocation location) {
     return Container(
       height: 180,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.2),
         borderRadius: BorderRadius.circular(16),
@@ -484,13 +484,13 @@ class _WeatherScreenState extends State<WeatherScreen>
                 'HOURLY FORECAST',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 12,
+                  fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           Expanded(
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
@@ -499,18 +499,18 @@ class _WeatherScreenState extends State<WeatherScreen>
                 final hour = location.hourlyForecast[index];
                 return Container(
                   width: 70,
-                  margin: const EdgeInsets.only(right: 16),
+                  margin: const EdgeInsets.only(right: 8),
                   child: Column(
                     children: [
                       Text(
                         hour.time,
                         style: TextStyle(
                           color: Colors.white.withOpacity(0.8),
-                          fontSize: 12,
+                          fontSize: 10,
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(hour.icon, style: const TextStyle(fontSize: 20)),
+                      Text(hour.icon, style: const TextStyle(fontSize: 16)),
                       const SizedBox(height: 4),
                       if (hour.precipitation > 0) ...[
                         Text(
@@ -526,7 +526,7 @@ class _WeatherScreenState extends State<WeatherScreen>
                         '${hour.temp}°',
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 16,
+                          fontSize: 10,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -543,7 +543,7 @@ class _WeatherScreenState extends State<WeatherScreen>
 
   Widget _buildDailyForecast(WeatherLocation location) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.2),
         borderRadius: BorderRadius.circular(16),
@@ -575,19 +575,18 @@ class _WeatherScreenState extends State<WeatherScreen>
 
   Widget _buildDailyForecastItem(DailyWeather day) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           SizedBox(
             width: 80,
             child: Text(
               day.day,
-              style: const TextStyle(color: Colors.white, fontSize: 16),
+              style: const TextStyle(color: Colors.white, fontSize: 12),
             ),
           ),
-          const SizedBox(width: 16),
-          Text(day.icon, style: const TextStyle(fontSize: 24)),
-          const SizedBox(width: 16),
+          Text(day.icon, style: const TextStyle(fontSize: 16)),
           if (day.precipitation > 0) ...[
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -600,22 +599,20 @@ class _WeatherScreenState extends State<WeatherScreen>
                 style: TextStyle(color: Colors.blue[200], fontSize: 10),
               ),
             ),
-            const SizedBox(width: 8),
           ],
           const Spacer(),
           Text(
             '${day.low}°',
             style: TextStyle(
               color: Colors.white.withOpacity(0.6),
-              fontSize: 16,
+              fontSize: 12,
             ),
           ),
-          const SizedBox(width: 16),
           Text(
             '${day.high}°',
             style: const TextStyle(
               color: Colors.white,
-              fontSize: 16,
+              fontSize: 12,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -626,7 +623,7 @@ class _WeatherScreenState extends State<WeatherScreen>
 
   Widget _buildWeatherDetails(WeatherLocation location) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.2),
         borderRadius: BorderRadius.circular(16),
@@ -737,7 +734,7 @@ class _WeatherScreenState extends State<WeatherScreen>
           value,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 24,
+            fontSize: 12,
             fontWeight: FontWeight.w300,
           ),
         ),
@@ -765,7 +762,7 @@ class _WeatherScreenState extends State<WeatherScreen>
     }
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.2),
         borderRadius: BorderRadius.circular(16),
@@ -804,7 +801,7 @@ class _WeatherScreenState extends State<WeatherScreen>
                 location.airQuality,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -845,10 +842,10 @@ class _WeatherScreenState extends State<WeatherScreen>
                   ),
                 ),
                 const Padding(
-                  padding: EdgeInsets.all(20),
+                  padding: EdgeInsets.all(8),
                   child: Text(
                     'Weather Locations',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                   ),
                 ),
                 ...List.generate(_locations.length, (index) {
@@ -856,7 +853,7 @@ class _WeatherScreenState extends State<WeatherScreen>
                   return ListTile(
                     leading: Text(
                       location.icon,
-                      style: const TextStyle(fontSize: 24),
+                      style: const TextStyle(fontSize: 12),
                     ),
                     title: Text(location.city),
                     subtitle: Text(
@@ -913,13 +910,13 @@ class _WeatherScreenState extends State<WeatherScreen>
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.all(20),
+                        padding: const EdgeInsets.all(8),
                         child: Row(
                           children: [
                             const Text(
                               'Weather',
                               style: TextStyle(
-                                fontSize: 24,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -947,7 +944,7 @@ class _WeatherScreenState extends State<WeatherScreen>
                                 horizontal: 20,
                                 vertical: 8,
                               ),
-                              padding: const EdgeInsets.all(16),
+                              padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
                                 color: Colors.grey[50],
                                 borderRadius: BorderRadius.circular(12),
@@ -962,7 +959,7 @@ class _WeatherScreenState extends State<WeatherScreen>
                                       Text(
                                         location.city,
                                         style: const TextStyle(
-                                          fontSize: 18,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
@@ -970,7 +967,7 @@ class _WeatherScreenState extends State<WeatherScreen>
                                         '${_getCurrentTime()} • ${location.condition}',
                                         style: TextStyle(
                                           color: Colors.grey[600],
-                                          fontSize: 14,
+                                          fontSize: 12,
                                         ),
                                       ),
                                     ],
@@ -980,12 +977,12 @@ class _WeatherScreenState extends State<WeatherScreen>
                                     children: [
                                       Text(
                                         location.icon,
-                                        style: const TextStyle(fontSize: 32),
+                                        style: const TextStyle(fontSize: 25),
                                       ),
                                       Text(
                                         '${location.currentTemp}°',
                                         style: const TextStyle(
-                                          fontSize: 24,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
@@ -1027,7 +1024,7 @@ class _WeatherScreenState extends State<WeatherScreen>
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(8),
                   child: Column(
                     children: [
                       _buildMoreOption('Refresh', Icons.refresh),

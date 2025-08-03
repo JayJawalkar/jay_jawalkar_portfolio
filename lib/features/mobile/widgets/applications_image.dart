@@ -41,7 +41,7 @@ class _ApplicationsImageState extends State<ApplicationsImage> {
 
     return Column(
       children: [
-        SizedBox(height: height * 0.28),
+        SizedBox(height: height * 0.21),
         GridView.builder(
           padding: const EdgeInsets.symmetric(horizontal: 15),
           itemCount: apps.length,

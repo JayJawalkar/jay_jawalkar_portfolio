@@ -23,7 +23,9 @@ import 'package:jay_jawalkar/features/mobile_applications/wallet/views/wallet_sc
 import 'package:jay_jawalkar/features/mobile_applications/weather/views/weather_screen.dart';
 
 class MobileFrame extends StatefulWidget {
-  const MobileFrame({super.key});
+  final bool isUnlocked;
+
+  const MobileFrame({super.key, this.isUnlocked = false});
 
   @override
   State<MobileFrame> createState() => _MobileFrameState();
@@ -31,14 +33,34 @@ class MobileFrame extends StatefulWidget {
 
 class _MobileFrameState extends State<MobileFrame> {
   int selectedIndex = 0;
+  late bool _isUnlocked;
+
+  @override
+  void initState() {
+    super.initState();
+    _isUnlocked = widget.isUnlocked;
+  }
+
+  @override
+  void didUpdateWidget(MobileFrame oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.isUnlocked != widget.isUnlocked) {
+      setState(() {
+        _isUnlocked = widget.isUnlocked;
+        if (!_isUnlocked) {
+          selectedIndex = 0; // Reset to home screen when locked
+        }
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final double height = MediaQuery.of(context).size.height;
-
-    // Define consistent frame size
-    final double frameHeight = height * 0.88;
+    // Use fixed dimensions instead of screen-relative
+    final double frameHeight = 650; // Fixed height
     final double frameAspectRatio = 9 / 20; // Typical iPhone screen ratio
     final double frameWidth = frameHeight * frameAspectRatio;
+
     final List<dynamic> screens = [
       {
         'index': 1,
@@ -191,14 +213,22 @@ class _MobileFrameState extends State<MobileFrame> {
         width: frameWidth,
         child: Stack(
           children: [
-            if (selectedIndex == 0)
-              ClipRRect(
-                borderRadius: BorderRadius.circular(60),
-                child: Image.asset(
-                  Constants.iphoneWallpaper1,
-                  fit: BoxFit.cover,
-                  width: frameWidth,
-                  height: frameHeight,
+            // Background - Lock screen or Home screen
+            if (!_isUnlocked)
+              // Lock Screen
+              _buildLockScreen(frameWidth, frameHeight)
+            else if (selectedIndex == 0)
+              // Home Screen with wallpaper
+              Align(
+                alignment: Alignment.center,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(60),
+                  child: Image.asset(
+                    Constants.iphoneWallpaper1,
+                    fit: BoxFit.cover,
+                    width: frameWidth - 10,
+                    height: frameHeight - 10,
+                  ),
                 ),
               ),
 
@@ -212,9 +242,12 @@ class _MobileFrameState extends State<MobileFrame> {
               ),
             ),
 
-            if (selectedIndex == 0)
-              SizedBox(
-                height: height * 0.32,
+            // Home screen elements (only show when unlocked and on home)
+            if (_isUnlocked && selectedIndex == 0) ...[
+              // Date and Time widgets
+              Container(
+                height: frameHeight * 0.32,
+                padding: EdgeInsets.only(top: frameHeight * 0.05),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -223,8 +256,7 @@ class _MobileFrameState extends State<MobileFrame> {
                   ],
                 ),
               ),
-
-            if (selectedIndex == 0)
+              // App icons
               ApplicationsImage(
                 onAppTap: (int index) {
                   setState(() {
@@ -233,7 +265,8 @@ class _MobileFrameState extends State<MobileFrame> {
                 },
                 frameWidth: frameWidth,
               ),
-            if (selectedIndex == 0)
+
+              // Bottom dock apps
               Positioned(
                 bottom: frameHeight * 0.04,
                 left: frameWidth * 0.056,
@@ -262,53 +295,228 @@ class _MobileFrameState extends State<MobileFrame> {
                   },
                 ),
               ),
+            ],
 
-            if (selectedIndex > 0 && selectedIndex <= 13)
-              screens.firstWhere((e) => e['index'] == selectedIndex)['widget'],
+            // App screens (only show when unlocked)
+            if (_isUnlocked) ...[
+              if (selectedIndex > 0 && selectedIndex <= 13)
+                screens.firstWhere(
+                  (e) => e['index'] == selectedIndex,
+                )['widget'],
 
-            if (selectedIndex == 14)
-              PhoneScreen(
-                frameHeight: frameHeight,
-                frameAspectRatio: frameAspectRatio,
-                frameWidth: frameWidth,
-                onBack: backButton,
+              if (selectedIndex == 14)
+                PhoneScreen(
+                  frameHeight: frameHeight,
+                  frameAspectRatio: frameAspectRatio,
+                  frameWidth: frameWidth,
+                  onBack: backButton,
+                ),
+
+              if (selectedIndex == 15)
+                MailScreen(
+                  frameHeight: frameHeight,
+                  frameAspectRatio: frameAspectRatio,
+                  frameWidth: frameWidth,
+                  onBack: backButton,
+                ),
+
+              if (selectedIndex == 16)
+                MessageScreen(
+                  frameHeight: frameHeight,
+                  frameAspectRatio: frameAspectRatio,
+                  frameWidth: frameWidth,
+                  onBack: backButton,
+                ),
+
+              if (selectedIndex == 17)
+                BuisnessScreen(
+                  frameHeight: frameHeight,
+                  frameAspectRatio: frameAspectRatio,
+                  frameWidth: frameWidth,
+                  onBack: backButton,
+                ),
+            ],
+
+            // Status bar (always visible when unlocked)
+            if (_isUnlocked)
+              SizedBox(
+                height: 75,
+                child: ShowTopData(
+                  frameWidth: frameWidth,
+                  frameHeight: frameHeight,
+                ),
               ),
 
-            if (selectedIndex == 15)
-              MailScreen(
-                frameHeight: frameHeight,
-                frameAspectRatio: frameAspectRatio,
-                frameWidth: frameWidth,
-                onBack: backButton,
+            if (_isUnlocked && selectedIndex != 0)
+              Positioned(
+                left: frameWidth * 0.4 - 5,
+                top: 10,
+                child: Image.asset(
+                  Constants.dynamicIsland,
+                  height: 50,
+                  width: frameWidth * 0.25,
+                ),
               ),
-
-            if (selectedIndex == 16)
-              MessageScreen(
-                frameHeight: frameHeight,
-                frameAspectRatio: frameAspectRatio,
-                frameWidth: frameWidth,
-                onBack: backButton,
-              ),
-
-            if (selectedIndex == 17)
-              BuisnessScreen(
-                frameHeight: frameHeight,
-                frameAspectRatio: frameAspectRatio,
-                frameWidth: frameWidth,
-                onBack: backButton,
-              ),
-
-            SizedBox(
-              height: 75,
-              child: ShowTopData(
-                frameWidth: frameWidth,
-                frameHeight: frameHeight,
-              ),
-            ),
           ],
         ),
       ),
     );
+  }
+
+  Widget _buildLockScreen(double frameWidth, double frameHeight) {
+    return Align(
+      alignment: Alignment.center,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(60),
+        child: Container(
+          width: frameWidth - 10,
+          height: frameHeight - 10,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Colors.black, Colors.grey.shade900, Colors.black],
+              stops: [0.0, 0.5, 1.0],
+            ),
+          ),
+          child: Stack(
+            children: [
+              // Lock screen wallpaper (darker version)
+              Opacity(
+                opacity: 0.3,
+                child: Image.asset(
+                  Constants.iphoneWallpaper1,
+                  fit: BoxFit.cover,
+                  width: frameWidth - 10,
+                  height: frameHeight - 10,
+                ),
+              ),
+
+              // Lock screen content
+              Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Current time
+                    Text(
+                      _getCurrentTime(),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: frameWidth * 0.15,
+                        fontWeight: FontWeight.w200,
+                      ),
+                    ),
+                    SizedBox(height: 8),
+
+                    // Current date
+                    Text(
+                      _getCurrentDate(),
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.8),
+                        fontSize: frameWidth * 0.05,
+                        fontWeight: FontWeight.w300,
+                      ),
+                    ),
+                    SizedBox(height: frameHeight * 0.15),
+
+                    // Lock icon
+                    Container(
+                      padding: EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.1),
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white.withOpacity(0.3),
+                          width: 2,
+                        ),
+                      ),
+                      child: Icon(
+                        Icons.lock_outline,
+                        color: Colors.white,
+                        size: frameWidth * 0.08,
+                      ),
+                    ),
+                    SizedBox(height: 20),
+
+                    // Unlock message
+                    Text(
+                      "Device Locked",
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.7),
+                        fontSize: frameWidth * 0.04,
+                        fontWeight: FontWeight.w300,
+                      ),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      "Use terminal to unlock",
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.5),
+                        fontSize: frameWidth * 0.03,
+                        fontWeight: FontWeight.w300,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Bottom indicator
+              Positioned(
+                bottom: 30,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: Container(
+                    width: frameWidth * 0.3,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.5),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  String _getCurrentTime() {
+    final now = DateTime.now();
+    final hour = now.hour.toString().padLeft(2, '0');
+    final minute = now.minute.toString().padLeft(2, '0');
+    return '$hour:$minute';
+  }
+
+  String _getCurrentDate() {
+    final now = DateTime.now();
+    final weekdays = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
+    ];
+    final months = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+
+    return '${weekdays[now.weekday - 1]}, ${months[now.month - 1]} ${now.day}';
   }
 
   void backButton() {

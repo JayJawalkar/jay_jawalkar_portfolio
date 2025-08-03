@@ -31,7 +31,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   bool _doNotDisturb = false;
 
-
   final bool _locationServices = true;
   final bool _findMyPhone = true;
 
@@ -57,7 +56,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: '',
+      title: 'Settings',
       onBack: widget.onBack,
       child: _buildSettingsContent(),
     );
@@ -66,46 +65,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _buildSettingsContent() {
     return ListView(
       children: [
-        // Header with Search
-        Container(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Text(
-                    'Settings',
-                    style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold),
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    icon: const Icon(Icons.search, color: Colors.blue),
-                    onPressed: () => _showSearchSettings(),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              // Search Bar
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: TextField(
-                  decoration: const InputDecoration(
-                    icon: Icon(Icons.search, color: Colors.grey),
-                    hintText: 'Search Settings',
-                    border: InputBorder.none,
-                  ),
-                  onChanged: (query) => _searchSettings(query),
-                ),
-              ),
-            ],
-          ),
-        ),
-
         // Profile Section with more functionality
         _buildEnhancedProfileSection(),
 
@@ -386,8 +345,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return GestureDetector(
       onTap: () => _showAppleIdSettings(),
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16),
-        padding: const EdgeInsets.all(16),
+        margin: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
@@ -402,8 +361,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Row(
           children: [
             Container(
-              width: 60,
-              height: 60,
+              width: 35,
+              height: 35,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   colors: [Colors.blue, Colors.purple],
@@ -412,21 +371,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 borderRadius: BorderRadius.circular(30),
               ),
-              child: const Icon(Icons.person, color: Colors.white, size: 30),
+              child: const Icon(Icons.person, color: Colors.white, size: 20),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 8),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
                     'Jay Jawalkar',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 4),
                   const Text(
                     'Apple ID, iCloud, Media & Purchases',
-                    style: TextStyle(fontSize: 14, color: Colors.grey),
+                    style: TextStyle(fontSize: 10, color: Colors.grey),
                   ),
                   const SizedBox(height: 4),
                   Row(
@@ -442,7 +401,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       const SizedBox(width: 4),
                       const Text(
                         'Signed In',
-                        style: TextStyle(fontSize: 12, color: Colors.green),
+                        style: TextStyle(fontSize: 10, color: Colors.green),
                       ),
                     ],
                   ),
@@ -458,7 +417,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildQuickActionsSection() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
         children: [
           Expanded(
@@ -496,7 +455,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Expanded(
             child: _buildQuickActionCard(
               icon: Icons.do_not_disturb,
-              title: 'Do Not Disturb',
+              title: 'DND',
               isEnabled: _doNotDisturb,
               onTap: () {
                 setState(() => _doNotDisturb = !_doNotDisturb);
@@ -522,7 +481,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: isEnabled ? Colors.blue.withOpacity(0.1) : Colors.grey[100],
           borderRadius: BorderRadius.circular(12),
@@ -538,7 +497,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Text(
               title,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 10,
                 fontWeight: FontWeight.w500,
                 color: isEnabled ? Colors.blue : Colors.grey,
               ),
@@ -552,7 +511,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildSectionGroup(List<Widget> items) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: 8),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
@@ -575,7 +534,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   item,
                   if (index < items.length - 1)
                     Container(
-                      margin: const EdgeInsets.only(left: 60),
+                      margin: const EdgeInsets.only(left: 40),
                       height: 1,
                       color: Colors.grey[200],
                     ),
@@ -594,7 +553,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     required ValueChanged<bool>? onChanged,
   }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       child: Row(
         children: [
           Container(
@@ -611,16 +570,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Text(
               title,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 12,
                 fontWeight: FontWeight.w400,
                 color: onChanged == null ? Colors.grey : Colors.black,
               ),
             ),
           ),
-          CupertinoSwitch(
-            value: value,
-            onChanged: onChanged,
-            activeColor: Colors.green,
+          Transform.scale(
+            scale: 0.6,
+            child: CupertinoSwitch(
+              value: value,
+              onChanged: onChanged,
+              activeColor: Colors.green,
+            ),
           ),
         ],
       ),
@@ -638,7 +600,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return GestureDetector(
       onTap: enabled ? onTap : null,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         child: Row(
           children: [
             Container(
@@ -658,7 +620,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Text(
                     title,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 12,
                       fontWeight: FontWeight.w400,
                       color: enabled ? Colors.black : Colors.grey,
                     ),
@@ -666,7 +628,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   if (subtitle != null)
                     Text(
                       subtitle,
-                      style: const TextStyle(fontSize: 14, color: Colors.grey),
+                      style: const TextStyle(fontSize: 10, color: Colors.grey),
                     ),
                 ],
               ),
@@ -690,7 +652,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     String? subtitle,
   }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       child: Row(
         children: [
           Container(
@@ -712,7 +674,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Text(
                       title,
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 12,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -721,7 +683,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Text(
                         subtitle,
                         style: const TextStyle(
-                          fontSize: 14,
+                          fontSize: 10,
                           color: Colors.grey,
                         ),
                       ),
@@ -913,7 +875,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(height: 20),
                 Text(
                   'Sample Text',
-                  style: TextStyle(fontSize: 12 + (_textSize * 12)),
+                  style: TextStyle(fontSize: 10 + (_textSize * 10)),
                 ),
                 Slider(
                   value: _textSize,
@@ -1087,39 +1049,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         duration: const Duration(seconds: 2),
         backgroundColor: Colors.black87,
       ),
-    );
-  }
-
-  void _searchSettings(String query) {
-    // In a real app, this would filter the settings list
-    if (query.isNotEmpty) {
-      _showStatusMessage('Searching for "$query"...');
-    }
-  }
-
-  void _showSearchSettings() {
-    showDialog(
-      context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Search Settings'),
-            content: const TextField(
-              decoration: InputDecoration(
-                hintText: 'Enter search term...',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
-              ),
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Search'),
-              ),
-            ],
-          ),
     );
   }
 

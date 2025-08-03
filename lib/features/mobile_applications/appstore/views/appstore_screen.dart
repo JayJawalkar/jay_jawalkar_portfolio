@@ -75,7 +75,13 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
 
   bool isSelected = false;
   int selectedIndex = 0;
-  final List<String> _tabLabels = ['Today', 'Games', 'Apps', 'Arcade', 'Search'];
+  final List<String> _tabLabels = [
+    'Today',
+    'Games',
+    'Apps',
+    'Arcade',
+    'Search',
+  ];
   int _currentTabIndex = 2; // 'Apps' tab selected by default
 
   @override
@@ -84,7 +90,10 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: isSelected ? (selectedIndex == 1 ? 'Therophonobot' : 'Truediet4me') : 'App Store',
+      title:
+          isSelected
+              ? (selectedIndex == 1 ? 'Therophonobot' : 'Truediet4me')
+              : 'App Store',
       onBack: () {
         if (isSelected) {
           setState(() {
@@ -123,7 +132,8 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
                     appTag: 'Speech Therapy',
                     image: Constants.therophonobot,
                     appUrl: _therophonobotUrl,
-                    shareCallback: () => _shareAppLink('Therophonobot', _therophonobotUrl),
+                    shareCallback:
+                        () => _shareAppLink('Therophonobot', _therophonobotUrl),
                     context: context,
                   ),
                   Divider(color: Colors.grey.shade200, thickness: 1.0),
@@ -138,7 +148,8 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
                     appTag: 'Diet, Lifestyle',
                     image: Constants.truediet4me,
                     appUrl: _truediet4meUrl,
-                    shareCallback: () => _shareAppLink('Truediet4me', _truediet4meUrl),
+                    shareCallback:
+                        () => _shareAppLink('Truediet4me', _truediet4meUrl),
                     context: context,
                   ),
                   const SizedBox(height: 20),
@@ -198,7 +209,9 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
         ClipRRect(
           borderRadius: BorderRadius.circular(20),
           child: Image.asset(
-            selectedIndex == 1 ? Constants.therophonobot : Constants.truediet4me,
+            selectedIndex == 1
+                ? Constants.therophonobot
+                : Constants.truediet4me,
             height: 100,
             width: 100,
             fit: BoxFit.cover,
@@ -211,30 +224,32 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
             children: [
               Text(
                 selectedIndex == 1 ? 'Therophonobot' : 'Truediet4me',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
               ),
               Text(
                 selectedIndex == 1 ? 'Speech Therapy' : 'Diet, Lifestyle',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey.shade600,
-                ),
+                style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
               ),
               const SizedBox(height: 10),
               Row(
                 children: [
-                  _getButton(onTap: () => _launchUrl(
-                    selectedIndex == 1 ? _therophonobotUrl : _truediet4meUrl
-                  )),
+                  _getButton(
+                    onTap:
+                        () => _launchUrl(
+                          selectedIndex == 1
+                              ? _therophonobotUrl
+                              : _truediet4meUrl,
+                        ),
+                  ),
                   const SizedBox(width: 10),
                   IconButton(
-                    onPressed: () => _shareAppLink(
-                      selectedIndex == 1 ? 'Therophonobot' : 'Truediet4me', 
-                      selectedIndex == 1 ? _therophonobotUrl : _truediet4meUrl
-                    ),
+                    onPressed:
+                        () => _shareAppLink(
+                          selectedIndex == 1 ? 'Therophonobot' : 'Truediet4me',
+                          selectedIndex == 1
+                              ? _therophonobotUrl
+                              : _truediet4meUrl,
+                        ),
                     icon: Icon(CupertinoIcons.share, color: Colors.blue),
                   ),
                 ],
@@ -284,44 +299,67 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
       children: [
         Text(
           'About This App',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 10),
         Text(
           selectedIndex == 1 ? _therophonobotDesc : _truediet4meDesc,
-          style: TextStyle(fontSize: 15, color: Colors.grey.shade800, height: 1.5),
+          style: TextStyle(
+            fontSize: 10,
+            color: Colors.grey.shade800,
+            height: 1.5,
+          ),
         ),
       ],
     );
   }
 
   Widget _buildFeaturesList() {
-    final List<String> features = selectedIndex == 1 
-      ? ['Interactive Speech Exercises', 'Progress Tracking', 'Voice Recognition', 'Customizable Difficulty']
-      : ['Personalized Diet Plans', 'Water Intake Tracking', 'Progress Charts', 'Goal Setting'];
-      
+    final List<String> features =
+        selectedIndex == 1
+            ? [
+              'Interactive Speech Exercises',
+              'Progress Tracking',
+              'Voice Recognition',
+              'Customizable Difficulty',
+            ]
+            : [
+              'Personalized Diet Plans',
+              'Water Intake Tracking',
+              'Progress Charts',
+              'Goal Setting',
+            ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Features',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 10),
-        ...features.map((feature) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 5.0),
-          child: Row(
-            children: [
-              Icon(CupertinoIcons.checkmark_circle_fill, size: 18, color: Colors.blue),
-              const SizedBox(width: 10),
-              Text(feature, style: TextStyle(fontSize: 15)),
-            ],
-          ),
-        )).toList(),
+        ...features
+            .map(
+              (feature) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5.0),
+                child: Row(
+                  children: [
+                    Icon(
+                      CupertinoIcons.checkmark_circle_fill,
+                      size: 18,
+                      color: Colors.blue,
+                    ),
+                    const SizedBox(width: 10),
+                    Text(feature, style: TextStyle(fontSize: 10)),
+                  ],
+                ),
+              ),
+            )
+            .toList(),
       ],
     );
   }
-  
+
   Widget _buildInformationSection() {
     return Container(
       padding: EdgeInsets.all(15),
@@ -334,7 +372,10 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
         children: [
           _buildInfoRow('Developer', 'Jay Jawalkar'),
           _buildInfoRow('Size', '45.2 MB'),
-          _buildInfoRow('Category', selectedIndex == 1 ? 'Education, Health' : 'Health & Fitness'),
+          _buildInfoRow(
+            'Category',
+            selectedIndex == 1 ? 'Education, Health' : 'Health & Fitness',
+          ),
           _buildInfoRow('Compatibility', 'iOS 14.0 or later'),
           _buildInfoRow('Languages', 'English'),
           _buildInfoRow('Age Rating', '3+'),
@@ -353,15 +394,10 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
             width: 100,
             child: Text(
               title,
-              style: TextStyle(fontSize: 14, color: Colors.grey.shade700),
+              style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
             ),
           ),
-          Expanded(
-            child: Text(
-              value,
-              style: TextStyle(fontSize: 14),
-            ),
-          ),
+          Expanded(child: Text(value, style: TextStyle(fontSize: 10))),
         ],
       ),
     );
@@ -390,8 +426,9 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
                     Text(
                       _tabLabels[index],
                       style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                        fontSize: 12,
+                        fontWeight:
+                            isSelected ? FontWeight.bold : FontWeight.normal,
                         color: isSelected ? Colors.blue : Colors.grey,
                       ),
                     ),
@@ -400,7 +437,7 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
                       height: 2,
                       width: 40,
                       color: isSelected ? Colors.blue : Colors.transparent,
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -417,15 +454,12 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
       children: [
         Text(
           title,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
         ),
         Text(
           'See All',
           style: TextStyle(
-            fontSize: 16,
+            fontSize: 10,
             color: Colors.blue,
             fontWeight: FontWeight.w500,
           ),
@@ -481,10 +515,7 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
               children: [
                 Text(
                   appName,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                 ),
                 _getButtonSmall(),
               ],
@@ -503,13 +534,11 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
       CupertinoIcons.gamecontroller,
       CupertinoIcons.search,
     ];
-    
+
     return Container(
       height: 60,
       decoration: BoxDecoration(
-        border: Border(
-          top: BorderSide(color: Colors.grey.shade200),
-        ),
+        border: Border(top: BorderSide(color: Colors.grey.shade200)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -526,7 +555,7 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
               Text(
                 _tabLabels[index],
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 10,
                   color: index == _currentTabIndex ? Colors.blue : Colors.grey,
                 ),
               ),
@@ -538,11 +567,7 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
   }
 
   Widget _verticalDivider() {
-    return Container(
-      height: 40,
-      width: 1,
-      color: Colors.grey.shade200,
-    );
+    return Container(height: 40, width: 1, color: Colors.grey.shade200);
   }
 
   Widget _getButtonSmall() {
@@ -555,7 +580,7 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
       child: Text(
         'GET',
         style: TextStyle(
-          fontSize: 14,
+          fontSize: 10,
           fontWeight: FontWeight.bold,
           color: Colors.blue,
         ),
@@ -573,7 +598,6 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
     required BuildContext context,
     required VoidCallback shareCallback,
   }) {
-    final size = MediaQuery.of(context).size;
     return InkWell(
       onTap: onTap,
       child: Container(
@@ -591,17 +615,11 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
                 children: [
                   Text(
                     appName,
-                    style: TextStyle(
-                      fontSize: size.height * 0.022,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                   ),
                   Text(
                     appTag,
-                    style: TextStyle(
-                      fontSize: 14, 
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
                   ),
                   Row(
                     children: [
@@ -610,7 +628,7 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
                       Text(
                         '(4.8)',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 8,
                           color: Colors.grey.shade600,
                         ),
                       ),
@@ -636,7 +654,7 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
       child: Text(
         'GET',
         style: TextStyle(
-          fontSize: 14,
+          fontSize: 10,
           color: Colors.blue,
           fontWeight: FontWeight.bold,
         ),
@@ -655,26 +673,17 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
         Text(
           title,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 10,
             fontWeight: FontWeight.w500,
             color: Colors.grey,
           ),
         ),
-        Text(
-          body,
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        Text(body, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
         isIcon == true
             ? SizedBox(height: 20, child: _stars())
             : Text(
               bottom ?? '',
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey.shade600,
-              ),
+              style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
             ),
       ],
     );
@@ -686,8 +695,8 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
       children: List.generate(
         5,
         (index) => Icon(
-          CupertinoIcons.star_fill, 
-          size: 12, 
+          CupertinoIcons.star_fill,
+          size: 10,
           color: Colors.grey.shade400,
         ),
       ),
@@ -703,11 +712,11 @@ class _AppstoreScreenState extends State<AppstoreScreen> {
           padding: const EdgeInsets.only(bottom: 10.0),
           child: Text(
             'Screenshots',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
           ),
         ),
         SizedBox(
-          height: size.height * 0.37,
+          height: size.height * 0.42,
           width: double.infinity,
           child: ScrollConfiguration(
             behavior: ScrollConfiguration.of(context).copyWith(

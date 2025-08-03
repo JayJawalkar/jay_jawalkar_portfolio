@@ -166,7 +166,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
       frameHeight: widget.frameHeight,
       frameWidth: widget.frameWidth,
       frameAspectRatio: widget.frameAspectRatio,
-      title: '',
+      title: 'Mail',
       onBack: widget.onBack,
       child: _buildMailContent(),
     );
@@ -181,69 +181,11 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
       opacity: _fadeAnimation,
       child: Column(
         children: [
-          _buildTopBar(),
           if (_isSearching) _buildSearchBar(),
           _buildMailboxSelector(),
           Expanded(child: _buildEmailList()),
           _buildBottomBar(),
         ],
-      ),
-    );
-  }
-
-  Widget _buildTopBar() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 1,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Row(
-          children: [
-            if (_isSearching)
-              IconButton(
-                icon: const Icon(Icons.arrow_back, color: Colors.blue),
-                onPressed: () {
-                  setState(() {
-                    _isSearching = false;
-                    _searchController.clear();
-                  });
-                },
-              )
-            else
-              const Text(
-                'Mail',
-                style: TextStyle(
-                  fontSize: 34,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-            const Spacer(),
-            if (!_isSearching) ...[
-              IconButton(
-                icon: const Icon(Icons.search, color: Colors.blue),
-                onPressed: () {
-                  setState(() {
-                    _isSearching = true;
-                  });
-                },
-              ),
-              IconButton(
-                icon: const Icon(Icons.more_horiz, color: Colors.blue),
-                onPressed: _showMoreOptions,
-              ),
-            ],
-          ],
-        ),
       ),
     );
   }
@@ -303,8 +245,8 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                   child: Container(
                     margin: const EdgeInsets.only(right: 16),
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
+                      horizontal: 4,
+                      vertical: 2,
                     ),
                     decoration: BoxDecoration(
                       color: isSelected ? Colors.blue : Colors.transparent,
@@ -317,6 +259,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                           color: isSelected ? Colors.white : Colors.grey[600],
                           fontWeight:
                               isSelected ? FontWeight.w600 : FontWeight.normal,
+                          fontSize: 12,
                         ),
                       ),
                     ),
@@ -393,7 +336,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
               CircleAvatar(
                 radius: 25,
                 backgroundColor: Colors.grey[300],
-                child: Text(email.avatar, style: const TextStyle(fontSize: 20)),
+                child: Text(email.avatar, style: const TextStyle(fontSize: 12)),
               ),
               if (!email.isRead)
                 Positioned(
@@ -418,7 +361,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                   style: TextStyle(
                     fontWeight:
                         email.isRead ? FontWeight.normal : FontWeight.bold,
-                    fontSize: 16,
+                    fontSize: 10,
                   ),
                 ),
               ),
@@ -432,7 +375,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                   const SizedBox(width: 8),
                   Text(
                     email.time,
-                    style: TextStyle(color: Colors.grey[600], fontSize: 14),
+                    style: TextStyle(color: Colors.grey[600], fontSize: 12),
                   ),
                 ],
               ),
@@ -447,7 +390,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                 style: TextStyle(
                   fontWeight:
                       email.isRead ? FontWeight.normal : FontWeight.w600,
-                  fontSize: 15,
+                  fontSize: 12,
                   color: Colors.black87,
                 ),
                 maxLines: 1,
@@ -456,7 +399,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
               const SizedBox(height: 2),
               Text(
                 email.preview,
-                style: TextStyle(color: Colors.grey[600], fontSize: 14),
+                style: TextStyle(color: Colors.grey[600], fontSize: 10),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -505,7 +448,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
         HapticFeedback.lightImpact();
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         decoration: BoxDecoration(
           color: Colors.blue,
           borderRadius: BorderRadius.circular(20),
@@ -514,13 +457,13 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, color: Colors.white, size: 18),
-            const SizedBox(width: 8),
+            const SizedBox(width: 2),
             Text(
               label,
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
-                fontSize: 14,
+                fontSize: 10,
               ),
             ),
           ],
@@ -560,13 +503,13 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
               onPressed: _cancelCompose,
               child: const Text(
                 'Cancel',
-                style: TextStyle(color: Colors.blue, fontSize: 16),
+                style: TextStyle(color: Colors.blue, fontSize: 10),
               ),
             ),
             const Spacer(),
             const Text(
               'New Message',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             ),
             const Spacer(),
             TextButton(
@@ -575,7 +518,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                 'Send',
                 style: TextStyle(
                   color: Colors.blue,
-                  fontSize: 16,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -606,7 +549,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.zero,
               ),
-              style: const TextStyle(fontSize: 16),
+              style: const TextStyle(fontSize: 12),
             ),
           ],
         ),
@@ -627,7 +570,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
             width: 80,
             child: Text(
               label,
-              style: const TextStyle(fontSize: 16, color: Colors.grey),
+              style: const TextStyle(fontSize: 12, color: Colors.grey),
             ),
           ),
           Expanded(
@@ -638,14 +581,13 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.zero,
               ),
-              style: const TextStyle(fontSize: 16),
+              style: const TextStyle(fontSize: 10),
             ),
           ),
         ],
       ),
     );
   }
-
 
   void _composeToJay() {
     setState(() {
@@ -759,7 +701,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                                   backgroundColor: Colors.grey[300],
                                   child: Text(
                                     email.avatar,
-                                    style: const TextStyle(fontSize: 20),
+                                    style: const TextStyle(fontSize: 12),
                                   ),
                                 ),
                                 const SizedBox(width: 16),
@@ -771,7 +713,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                                       Text(
                                         email.sender,
                                         style: const TextStyle(
-                                          fontSize: 18,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
@@ -779,7 +721,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                                         email.senderEmail,
                                         style: TextStyle(
                                           color: Colors.grey[600],
-                                          fontSize: 14,
+                                          fontSize: 10,
                                         ),
                                       ),
                                     ],
@@ -807,7 +749,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                             Text(
                               email.subject,
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -816,7 +758,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                               email.time,
                               style: TextStyle(
                                 color: Colors.grey[600],
-                                fontSize: 14,
+                                fontSize: 12,
                               ),
                             ),
                           ],
@@ -830,7 +772,7 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
                           padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: Text(
                             email.body,
-                            style: const TextStyle(fontSize: 16, height: 1.5),
+                            style: const TextStyle(fontSize: 12, height: 1.5),
                           ),
                         ),
                       ),
@@ -902,72 +844,6 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
   void _refreshEmails() {
     _showStatusMessage('Refreshing emails...');
     HapticFeedback.lightImpact();
-  }
-
-  void _showMoreOptions() {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder:
-          (context) => Container(
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  margin: const EdgeInsets.symmetric(vertical: 8),
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[300],
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: [
-                      _buildMoreOption('Select All', Icons.select_all),
-                      _buildMoreOption(
-                        'Mark All as Read',
-                        Icons.mark_email_read,
-                      ),
-                      _buildMoreOption('Settings', Icons.settings),
-                      _buildMoreOption('Help', Icons.help_outline),
-                      const SizedBox(height: 10),
-                      ElevatedButton(
-                        onPressed: () => Navigator.pop(context),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.grey[100],
-                          foregroundColor: Colors.black,
-                          minimumSize: const Size(double.infinity, 50),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: const Text('Cancel'),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-    );
-  }
-
-  Widget _buildMoreOption(String title, IconData icon) {
-    return ListTile(
-      leading: Icon(icon, color: Colors.blue),
-      title: Text(title),
-      onTap: () {
-        Navigator.pop(context);
-        _showStatusMessage('$title selected');
-      },
-    );
   }
 
   void _showDiscardDialog() {
@@ -1053,7 +929,6 @@ class _MailScreenState extends State<MailScreen> with TickerProviderStateMixin {
       _showStatusMessage('Opening in-app composer');
     }
   }
-
 }
 
 // Data Models

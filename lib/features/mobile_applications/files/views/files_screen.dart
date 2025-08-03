@@ -1,11 +1,10 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:jay_jawalkar/constants/base_app.dart';
 import 'package:jay_jawalkar/constants/constants.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:open_file/open_file.dart';
-import 'package:share_plus/share_plus.dart';
-import 'dart:io';
+// ignore: avoid_web_libraries_in_flutter
 import 'dart:html' as html;
 
 class FilesScreen extends StatefulWidget {
@@ -109,7 +108,7 @@ class _FilesScreenState extends State<FilesScreen> {
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
                 ),
-                padding: EdgeInsets.all(10),
+                padding: EdgeInsets.all(8),
                 itemCount:
                     myFiles.where((file) => file['type'] == 'image').length,
                 itemBuilder: (context, index) {
@@ -124,7 +123,7 @@ class _FilesScreenState extends State<FilesScreen> {
           if (selectedIndex == 2)
             Expanded(
               child: ListView.builder(
-                padding: EdgeInsets.all(10),
+                padding: EdgeInsets.all(8),
                 itemCount:
                     myFiles.where((file) => file['type'] == 'pdf').length,
                 itemBuilder: (context, index) {
@@ -139,7 +138,7 @@ class _FilesScreenState extends State<FilesScreen> {
           if (selectedIndex == 3)
             Expanded(
               child: ListView.builder(
-                padding: EdgeInsets.all(10),
+                padding: EdgeInsets.all(8),
                 itemCount:
                     myFiles.where((file) => file['type'] == 'pdf').length,
                 itemBuilder: (context, index) {
@@ -181,7 +180,7 @@ class _FilesScreenState extends State<FilesScreen> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.all(8),
+              padding: EdgeInsets.all(4),
               child: Text(
                 file['name'],
                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
@@ -197,7 +196,7 @@ class _FilesScreenState extends State<FilesScreen> {
   Widget _buildFileListItem(Map<String, dynamic> file) {
     return Container(
       margin: EdgeInsets.only(bottom: 10),
-      padding: EdgeInsets.all(12),
+      padding: EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.grey.shade100,
         borderRadius: BorderRadius.circular(12),
@@ -242,27 +241,28 @@ class _FilesScreenState extends State<FilesScreen> {
   void _viewImage(String imagePath) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (context) => Scaffold(
-          backgroundColor: Colors.black,
-          appBar: AppBar(
-            backgroundColor: Colors.black,
-            iconTheme: IconThemeData(color: Colors.white),
-          ),
-          body: Center(
-            child: InteractiveViewer(
-              child: Image.asset(
-                imagePath,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return Text(
-                    'Could not load image',
-                    style: TextStyle(color: Colors.white),
-                  );
-                },
+        builder:
+            (context) => Scaffold(
+              backgroundColor: Colors.black,
+              appBar: AppBar(
+                backgroundColor: Colors.black,
+                iconTheme: IconThemeData(color: Colors.white),
+              ),
+              body: Center(
+                child: InteractiveViewer(
+                  child: Image.asset(
+                    imagePath,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Text(
+                        'Could not load image',
+                        style: TextStyle(color: Colors.white),
+                      );
+                    },
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
       ),
     );
   }
@@ -275,50 +275,45 @@ class _FilesScreenState extends State<FilesScreen> {
       showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (context) => AlertDialog(
-          content: Row(
-            children: [
-              CircularProgressIndicator(),
-              SizedBox(width: 16),
-              Text('Preparing Resume download...'),
-            ],
-          ),
-        ),
+        builder:
+            (context) => AlertDialog(
+              content: Row(
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(width: 16),
+                  Text('Preparing Resume download...'),
+                ],
+              ),
+            ),
       );
 
-      
       // For web, we need to use a different approach
       // Load asset as bytes
       final ByteData data = await rootBundle.load(file['path']);
       final Uint8List bytes = data.buffer.asUint8List();
-      
+
       // Create a blob URL for the PDF
       final blob = html.Blob([bytes], 'application/pdf');
       final url = html.Url.createObjectUrlFromBlob(blob);
-      
+
       // Create an anchor element with download attribute
-      final anchor = html.AnchorElement(href: url)
+      html.AnchorElement(href: url)
         ..target = 'blank'
         ..download = 'Jay_Jawalkar_Resume.pdf'
         ..click(); // This triggers the download
-    
+
       // Clean up by revoking the object URL
       html.Url.revokeObjectUrl(url);
-    
 
       // Close the loading dialog
       if (Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
       }
-
-      
-    } catch (e, stackTrace) {
-      
-      // Close the loading dialog if it's open
+    } catch (e) {
       if (Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
       }
-      
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Error downloading resume: $e'),
@@ -329,17 +324,16 @@ class _FilesScreenState extends State<FilesScreen> {
     }
   }
 
- 
   // Add this method in the _FilesScreenState class
-void _handleBackPress() {
-  if (selectedIndex > 0) {
-    setState(() {
-      selectedIndex = 0;
-    });
-  } else {
-    widget.onBack();
+  void _handleBackPress() {
+    if (selectedIndex > 0) {
+      setState(() {
+        selectedIndex = 0;
+      });
+    } else {
+      widget.onBack();
+    }
   }
-}
 }
 
 Widget _fileImage({
@@ -352,8 +346,8 @@ Widget _fileImage({
     child: Column(
       children: [
         Image.asset(Constants.folder, height: 50),
-        Text(name, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
-        Text('$items items', style: TextStyle(fontSize: 10)),
+        Text(name, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800)),
+        Text('$items items', style: TextStyle(fontSize: 8)),
       ],
     ),
   );

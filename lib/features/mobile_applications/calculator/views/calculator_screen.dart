@@ -125,15 +125,15 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
           // Display history
           if (_history.isNotEmpty)
             SizedBox(
-              height: size.height * 0.07,
+              height: size.height * 0.065,
               child: ListView.builder(
                 reverse: true,
                 itemCount: _history.length,
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 2,
+                      horizontal: 10,
+                      vertical: 0,
                     ),
                     child: Text(
                       _history[index],
@@ -145,7 +145,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             ),
           // Display expression and result
           Padding(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(5),
             child: Align(
               alignment: Alignment.centerRight,
               child: Column(
@@ -153,12 +153,12 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 children: [
                   Text(
                     _expression,
-                    style: const TextStyle(color: Colors.white, fontSize: 24),
+                    style: const TextStyle(color: Colors.white, fontSize: 18),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     _result,
-                    style: const TextStyle(color: Colors.grey, fontSize: 20),
+                    style: const TextStyle(color: Colors.grey, fontSize: 18),
                   ),
                 ],
               ),
