@@ -31,6 +31,7 @@ class _HomeState extends State<Home> {
         builder: (context, constraints) {
           final isSmallScreen = constraints.maxWidth < 768;
           final isMobile = constraints.maxWidth < 600;
+          final isVerySmallHeight = constraints.maxHeight < 600;
 
           return Stack(
             children: [
@@ -52,6 +53,7 @@ class _HomeState extends State<Home> {
                   showPhone: _showPhone,
                   onShowPhone: _showPhoneFrame,
                   onHidePhone: _hidePhoneFrame,
+                  isVerySmallHeight: isVerySmallHeight,
                 )
               else
                 // Desktop layout - Portfolio, phone, and terminal
@@ -60,6 +62,7 @@ class _HomeState extends State<Home> {
                   showPhone: _showPhone,
                   onShowPhone: _showPhoneFrame,
                   onHidePhone: _hidePhoneFrame,
+                  isVerySmallHeight: isVerySmallHeight,
                 ),
             ],
           );
@@ -73,12 +76,14 @@ class MobileLayout extends StatelessWidget {
   final bool showPhone;
   final VoidCallback onShowPhone;
   final VoidCallback onHidePhone;
+  final bool isVerySmallHeight;
 
   const MobileLayout({
     super.key,
     required this.showPhone,
     required this.onShowPhone,
     required this.onHidePhone,
+    required this.isVerySmallHeight,
   });
 
   @override
@@ -86,191 +91,215 @@ class MobileLayout extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
     final screenWidth = MediaQuery.of(context).size.width;
 
+    // Adjust heights based on screen size
+    final phoneContainerHeight = isVerySmallHeight
+        ? screenHeight * 0.75
+        : screenHeight * 0.85;
+
+    final phoneFrameWidth = screenWidth * 0.8;
+    final phoneFrameHeight = isVerySmallHeight
+        ? screenHeight * 0.55
+        : screenHeight * 0.7;
+
     return SafeArea(
       child: SingleChildScrollView(
-        child: Column(
-          children: [
-            // Phone showcase section with significantly increased height
-            Container(
-              height: screenHeight * 0.85, // Increased from 75% to 85%
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (!showPhone) ...[
-                      // Phone frame when off - much larger size
-                      Container(
-                        width: screenWidth * 0.8, // Increased from 70% to 80%
-                        height: screenHeight * 0.7, // Increased from 60% to 70%
-                        constraints: BoxConstraints(
-                          maxWidth: 380, // Increased from 320
-                          maxHeight: 780, // Increased from 700
-                          minWidth: 250, // Increased from 220
-                          minHeight: 600, // Increased from 550
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade800,
-                          borderRadius: BorderRadius.circular(40), // Increased
-                          border: Border.all(
-                            color: Colors.grey.shade600,
-                            width: 2,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: screenHeight - MediaQuery.of(context).padding.top - MediaQuery.of(context).padding.bottom,
+          ),
+          child: Column(
+            children: [
+              // Phone showcase section with responsive height
+              Container(
+                height: phoneContainerHeight,
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (!showPhone) ...[
+                        // Phone frame when off - responsive size
+                        Flexible(
+                          child: Container(
+                            width: phoneFrameWidth,
+                            height: phoneFrameHeight,
+                            constraints: BoxConstraints(
+                              maxWidth: isVerySmallHeight ? 300 : 380,
+                              maxHeight: isVerySmallHeight ? 500 : 780,
+                              minWidth: 200,
+                              minHeight: isVerySmallHeight ? 350 : 500,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade800,
+                              borderRadius: BorderRadius.circular(isVerySmallHeight ? 30 : 40),
+                              border: Border.all(
+                                color: Colors.grey.shade600,
+                                width: 2,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.3),
+                                  blurRadius: 15,
+                                  spreadRadius: 5,
+                                  offset: Offset(0, 8),
+                                ),
+                              ],
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(
+                                  Icons.phone_android,
+                                  color: Colors.grey.shade500,
+                                  size: isVerySmallHeight ? 60 : 80,
+                                ),
+                                SizedBox(height: isVerySmallHeight ? 16 : 24),
+                                Text(
+                                  "Device Off",
+                                  style: TextStyle(
+                                    color: Colors.grey.shade400,
+                                    fontSize: isVerySmallHeight ? 16 : 20,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  "Tap to power on",
+                                  style: TextStyle(
+                                    color: Colors.grey.shade500,
+                                    fontSize: isVerySmallHeight ? 12 : 16,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.3),
-                              blurRadius: 15,
-                              spreadRadius: 5,
-                              offset: Offset(0, 8),
-                            ),
-                          ],
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.phone_android,
-                              color: Colors.grey.shade500,
-                              size: 80, // Increased from 70
+
+                        // Spacer with minimum height
+                        SizedBox(height: isVerySmallHeight ? 16 : 20),
+
+                        // Power on button - responsive styling
+                        Container(
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.blue.shade400.withOpacity(0.3),
+                                blurRadius: 15,
+                                spreadRadius: 2,
+                                offset: Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: ElevatedButton.icon(
+                            onPressed: onShowPhone,
+                            icon: Icon(
+                              Icons.power_settings_new,
+                              size: isVerySmallHeight ? 20 : 24,
                             ),
-                            SizedBox(height: 24), // Increased spacing
-                            Text(
-                              "Device Off",
+                            label: Text(
+                              "Power On Device",
                               style: TextStyle(
-                                color: Colors.grey.shade400,
-                                fontSize: 20, // Increased font size
+                                fontSize: isVerySmallHeight ? 14 : 18,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.blue.shade400,
+                              foregroundColor: Colors.white,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: isVerySmallHeight ? 24 : 40,
+                                vertical: isVerySmallHeight ? 12 : 20,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              elevation: 8,
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(height: isVerySmallHeight ? 16 : 30),
+                      ] else ...[
+                        // Active phone display - flexible sizing
+                        Expanded(
+                          child: Container(
+                            constraints: BoxConstraints(
+                              maxHeight: phoneFrameHeight,
+                              maxWidth: isVerySmallHeight ? 320 : 400,
+                              minHeight: isVerySmallHeight ? 400 : 500,
+                            ),
+                            child: MobileFrame(
+                              isUnlocked: true,
+                              isCompactMode: isVerySmallHeight,
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(height: isVerySmallHeight ? 12 : 24),
+
+                        // Power off button - responsive styling
+                        Container(
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.red.shade400.withOpacity(0.2),
+                                blurRadius: 10,
+                                spreadRadius: 1,
+                                offset: Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: TextButton.icon(
+                            onPressed: onHidePhone,
+                            icon: Icon(
+                              Icons.power_off,
+                              size: isVerySmallHeight ? 16 : 20,
+                            ),
+                            label: Text(
+                              "Power Off",
+                              style: TextStyle(
+                                fontSize: isVerySmallHeight ? 14 : 16,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            SizedBox(height: 12),
-                            Text(
-                              "Tap to power on",
-                              style: TextStyle(
-                                color: Colors.grey.shade500,
-                                fontSize: 16, // Increased font size
+                            style: TextButton.styleFrom(
+                              foregroundColor: Colors.red.shade400,
+                              backgroundColor: Colors.red.shade400.withOpacity(0.1),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: isVerySmallHeight ? 20 : 28,
+                                vertical: isVerySmallHeight ? 10 : 14,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-
-                      // Spacer to push button to bottom of section
-                      Spacer(),
-
-                      // Power on button - enhanced styling
-                      Container(
-                        decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.blue.shade400.withOpacity(0.3),
-                              blurRadius: 15,
-                              spreadRadius: 2,
-                              offset: Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: ElevatedButton.icon(
-                          onPressed: onShowPhone,
-                          icon: Icon(Icons.power_settings_new, size: 24),
-                          label: Text(
-                            "Power On Device",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue.shade400,
-                            foregroundColor: Colors.white,
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 40, // Increased padding
-                              vertical: 20, // Increased padding
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            elevation: 8,
                           ),
                         ),
-                      ),
 
-                      SizedBox(height: 30), // Increased spacing
-                    ] else ...[
-                      // Active phone display - maximized size
-                      Expanded(
-                        child: Container(
-                          constraints: BoxConstraints(
-                            maxHeight:
-                                screenHeight *
-                                0.75, // Increased from 65% to 75%
-                            maxWidth: 400, // Increased from 350
-                            minHeight: 500, // Increased minimum height
-                          ),
-                          child: MobileFrame(isUnlocked: true),
-                        ),
-                      ),
-
-                      SizedBox(height: 24), // Increased spacing
-                      // Power off button - enhanced styling
-                      Container(
-                        decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.red.shade400.withOpacity(0.2),
-                              blurRadius: 10,
-                              spreadRadius: 1,
-                              offset: Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: TextButton.icon(
-                          onPressed: onHidePhone,
-                          icon: Icon(Icons.power_off, size: 20),
-                          label: Text(
-                            "Power Off",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          style: TextButton.styleFrom(
-                            foregroundColor: Colors.red.shade400,
-                            backgroundColor: Colors.red.shade400.withOpacity(
-                              0.1,
-                            ),
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 28,
-                              vertical: 14,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: 20),
+                        SizedBox(height: isVerySmallHeight ? 12 : 20),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
-            ),
 
-            // Portfolio card section - positioned below the phone section
-            Container(
-              width: double.infinity,
-              margin: EdgeInsets.symmetric(horizontal: 20),
-              child: PortfolioCard(
-                isSmallScreen: true,
-                showTerminal: false,
-                onTerminalToggle: () {},
+              // Portfolio card section - positioned below the phone section
+              Container(
+                width: double.infinity,
+                margin: EdgeInsets.symmetric(horizontal: 16),
+                child: PortfolioCard(
+                  isSmallScreen: true,
+                  showTerminal: false,
+                  onTerminalToggle: () {},
+                  isCompactMode: isVerySmallHeight,
+                ),
               ),
-            ),
 
-            // Bottom spacing for better scrolling experience
-            SizedBox(height: 60), // Increased bottom spacing
-          ],
+              // Bottom spacing for better scrolling experience
+              SizedBox(height: isVerySmallHeight ? 30 : 60),
+            ],
+          ),
         ),
       ),
     );
@@ -282,6 +311,7 @@ class DesktopLayout extends StatelessWidget {
   final bool showPhone;
   final VoidCallback onShowPhone;
   final VoidCallback onHidePhone;
+  final bool isVerySmallHeight;
 
   const DesktopLayout({
     super.key,
@@ -289,10 +319,16 @@ class DesktopLayout extends StatelessWidget {
     required this.showPhone,
     required this.onShowPhone,
     required this.onHidePhone,
+    required this.isVerySmallHeight,
   });
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final phoneHeight = isVerySmallHeight
+        ? screenHeight * 0.85
+        : (isSmallScreen ? 650.0 : 750.0);
+
     return SafeArea(
       child: Row(
         children: [
@@ -300,16 +336,19 @@ class DesktopLayout extends StatelessWidget {
           Expanded(
             flex: isSmallScreen ? 3 : 2,
             child: Padding(
-              padding: EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  PortfolioCard(
-                    isSmallScreen: isSmallScreen,
-                    showTerminal: false,
-                    onTerminalToggle: () {},
-                  ),
-                ],
+              padding: EdgeInsets.all(isVerySmallHeight ? 12 : 20),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    PortfolioCard(
+                      isSmallScreen: isSmallScreen,
+                      showTerminal: false,
+                      onTerminalToggle: () {},
+                      isCompactMode: isVerySmallHeight,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -319,11 +358,16 @@ class DesktopLayout extends StatelessWidget {
             flex: isSmallScreen ? 2 : 2,
             child: Center(
               child: Container(
-                height: isSmallScreen ? 650 : 750,
+                height: phoneHeight,
+                constraints: BoxConstraints(
+                  maxHeight: screenHeight * 0.9,
+                  minHeight: isVerySmallHeight ? 400 : 500,
+                ),
                 child: PhoneDisplay(
                   showPhone: showPhone,
                   onShowPhone: onShowPhone,
                   onHidePhone: onHidePhone,
+                  isCompactMode: isVerySmallHeight,
                 ),
               ),
             ),
@@ -333,11 +377,12 @@ class DesktopLayout extends StatelessWidget {
           Expanded(
             flex: isSmallScreen ? 3 : 2,
             child: Padding(
-              padding: EdgeInsets.all(20),
+              padding: EdgeInsets.all(isVerySmallHeight ? 12 : 20),
               child: ProfessionalTerminal(
                 onShowPhone: onShowPhone,
                 onHidePhone: onHidePhone,
                 isSmallScreen: isSmallScreen,
+                isCompactMode: isVerySmallHeight,
               ),
             ),
           ),
@@ -351,17 +396,22 @@ class PhoneDisplay extends StatelessWidget {
   final bool showPhone;
   final VoidCallback onShowPhone;
   final VoidCallback onHidePhone;
+  final bool isCompactMode;
 
   const PhoneDisplay({
     super.key,
     required this.showPhone,
     required this.onShowPhone,
     required this.onHidePhone,
+    this.isCompactMode = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return MobileFrame(isUnlocked: showPhone);
+    return MobileFrame(
+      isUnlocked: showPhone,
+      isCompactMode: isCompactMode,
+    );
   }
 }
 
@@ -369,12 +419,14 @@ class ProfessionalTerminal extends StatefulWidget {
   final VoidCallback onShowPhone;
   final VoidCallback onHidePhone;
   final bool isSmallScreen;
+  final bool isCompactMode;
 
   const ProfessionalTerminal({
     super.key,
     required this.onShowPhone,
     required this.onHidePhone,
     required this.isSmallScreen,
+    this.isCompactMode = false,
   });
 
   @override
@@ -863,12 +915,14 @@ class PortfolioCard extends StatefulWidget {
   final bool isSmallScreen;
   final bool showTerminal;
   final VoidCallback onTerminalToggle;
+  final bool isCompactMode;
 
   const PortfolioCard({
     super.key,
     required this.isSmallScreen,
     required this.showTerminal,
     required this.onTerminalToggle,
+    this.isCompactMode = false,
   });
 
   @override

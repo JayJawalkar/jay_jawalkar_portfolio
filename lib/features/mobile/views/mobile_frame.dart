@@ -25,7 +25,7 @@ import 'package:jay_jawalkar/features/mobile_applications/weather/views/weather_
 class MobileFrame extends StatefulWidget {
   final bool isUnlocked;
 
-  const MobileFrame({super.key, this.isUnlocked = false});
+  const MobileFrame({super.key, this.isUnlocked = false, required bool isCompactMode});
 
   @override
   State<MobileFrame> createState() => _MobileFrameState();
